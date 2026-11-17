@@ -81,6 +81,18 @@ test.describe("demo states", () => {
     });
   }
 
+  test("example", async ({ page }) => {
+    await openDemo(page);
+    await page.route("**/examples/*.jats.zip", (route) =>
+      route.fulfill({ body: ARCHIVE, contentType: "application/zip" }),
+    );
+    await page
+      .getByRole("button", { name: "Spanish-language preprint" })
+      .click();
+    await expect(page.locator("[data-demo-result]")).toBeVisible();
+    await expectState(page, "example");
+  });
+
   test("error: not a PDF", async ({ page }) => {
     await openDemo(page);
     await fileInput(page).setInputFiles(NOT_PDF);
@@ -224,6 +236,44 @@ test.describe("demo behaviour", () => {
     const parser = await openDemo(page);
     await fileInput(page).setInputFiles(PDF);
     await parser.respond(200, Buffer.from("not an archive"));
+    await page.clock.runFor(200);
+    await expect(page.getByRole("alert")).toContainText(
+      "An unknown error occurred.",
+    );
+  });
+
+  test("shows a stored example, with its credit, without the parser", async ({
+    page,
+  }) => {
+    const parser = await openDemo(page);
+    await page.getByRole("button", { name: "Neuroscience preprint" }).click();
+    await expect(page.locator(".jats-article h1")).toContainText(
+      "Combined statistical-biophysical modeling",
+    );
+    const credit = page.locator("[data-example-credit]:visible");
+    await expect(credit).toHaveCount(1);
+    await expect(credit).toContainText("Yves Bernaerts");
+    await expect(
+      credit.getByRole("link", { name: "CC BY 4.0" }),
+    ).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
+    await expect(page.getByRole("link", { name: /^Download/ })).toHaveAttribute(
+      "download",
+      "10.1101_2023.03.02.530774.jats.zip",
+    );
+    expect(await parser.requestCount()).toBe(0);
+  });
+
+  test("hides the credit for a file of your own", async ({ page }) => {
+    await showResult(page);
+    await expect(page.locator("[data-example-credit]:visible")).toHaveCount(0);
+  });
+
+  test("explains an example that cannot be loaded", async ({ page }) => {
+    await openDemo(page);
+    await page.route("**/examples/*.jats.zip", (route) =>
+      route.fulfill({ status: 404 }),
+    );
+    await page.getByRole("button", { name: "Microbiology preprint" }).click();
     await page.clock.runFor(200);
     await expect(page.getByRole("alert")).toContainText(
       "An unknown error occurred.",

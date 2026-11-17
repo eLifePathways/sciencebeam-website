@@ -88,6 +88,8 @@ export async function useFakeParser(page: Page) {
     respond: (status: number, body?: Buffer) =>
       call("respond", status, body?.toString("base64") ?? ""),
     fail: () => call("fail"),
+    requestCount: () =>
+      page.evaluate(() => (window as any).fakeParser.requests.length),
     lastRequest: async () => {
       await requestMade();
       return page.evaluate((): FakeRequestView => {

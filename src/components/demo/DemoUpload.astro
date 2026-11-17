@@ -1,9 +1,5 @@
 ---
-const EXAMPLES = [
-  { key: "10.1101_2023.03.02.530774", label: "Neuroscience preprint" },
-  { key: "10.1101_2020.10.13.334532", label: "Microbiology preprint" },
-  { key: "10.1590_scielopreprints.375", label: "Spanish-language preprint" },
-];
+import { EXAMPLES } from "../../data/examples";
 ---
 
 <div class="demo-upload" data-demo-choose>
@@ -34,7 +30,7 @@ const EXAMPLES = [
               class="link-button"
               type="button"
               data-example={example.key}
-              data-todo="Load the precomputed example"
+              data-example-url={example.archiveUrl}
             >
               {example.label}
             </button>

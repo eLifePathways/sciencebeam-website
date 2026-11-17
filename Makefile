@@ -1,6 +1,12 @@
-.PHONY: dev build preview clean tokens tokens-check lint lint-fix prettier check vrt-reference vrt-test vrt-report vrt-test-no-report
+.PHONY: dev build preview clean tokens tokens-check examples lint lint-fix prettier check vrt-reference vrt-test vrt-report vrt-test-no-report
 
 VRT_IMAGE := sciencebeam-website-vrt
+
+# Where `make examples` finds the example PDFs and the parser to send them to.
+# The PDFs are not part of the site; only what the parser made of them is.
+PARSER_BASE_URL ?= http://localhost:8080/api
+PARSER_PROFILE ?= recommended
+EXAMPLES_PDF_DIR ?= .temp/public-preprint-samples
 
 dev: node_modules
 	npx astro dev
@@ -24,6 +30,9 @@ tokens:
 tokens-check: tokens
 	git diff --exit-code -- src/styles/tokens.css
 
+examples: node_modules
+	PARSER_BASE_URL=$(PARSER_BASE_URL) PARSER_PROFILE=$(PARSER_PROFILE) node scripts/precompute-examples.mjs $(EXAMPLES_PDF_DIR)
+
 lint: node_modules
 	npx stylelint --allow-empty-input 'src/**/*.css'
 
@@ -31,7 +40,7 @@ lint-fix: node_modules
 	npx stylelint --allow-empty-input 'src/**/*.css' --fix
 
 prettier: node_modules
-	pnpm prettier --write src/. visual-regression/
+	pnpm prettier --write src/. scripts/ visual-regression/
 
 check: prettier lint
 

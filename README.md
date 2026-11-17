@@ -22,6 +22,17 @@ dev server forwards `/api` to a parser at `http://localhost:8080/api`; set
 `PUBLIC_PARSER_URL`, and that parser has to allow the site's origin
 (`cors.allowed_origins`).
 
+## Examples
+
+The demo's example files show results converted ahead of time, so they work
+without a parser. `src/data/examples.json` lists them: the PDF each was made
+from and who to credit for it. `make examples` sends each PDF (from
+`.temp/public-preprint-samples` by default, `EXAMPLES_PDF_DIR` to change) to
+the parser at `PARSER_BASE_URL`, writes the archives to `public/examples/`, and
+records the parser profile in `src/data/example-results.json`. The archives
+are not byte-for-byte reproducible, so only regenerate them when the result
+should change.
+
 ## Checks
 
 - `make check` formats with Prettier and lints the CSS with stylelint

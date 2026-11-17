@@ -4,7 +4,12 @@ import type { Result } from "./result";
 type View = "html" | "tags" | "jats";
 
 export interface ResultView {
-  show(result: Result, archive: Blob, filename: string): void;
+  show(
+    result: Result,
+    archive: Blob,
+    filename: string,
+    exampleKey?: string,
+  ): void;
   clear(): void;
 }
 
@@ -14,6 +19,9 @@ export function setUpResultView(root: HTMLElement): ResultView {
   const xml = required<HTMLElement>(root, "[data-demo-xml]");
   const xmlPanel = xml.closest<HTMLElement>('[role="tabpanel"]')!;
   const download = required<HTMLAnchorElement>(root, "[data-demo-download]");
+  const credits = Array.from(
+    root.querySelectorAll<HTMLElement>("[data-example-credit]"),
+  );
 
   let shown: { result: Result; archiveUrl: string } | null = null;
 
@@ -67,8 +75,11 @@ export function setUpResultView(root: HTMLElement): ResultView {
   }
 
   return {
-    show(result, archive, filename) {
+    show(result, archive, filename, exampleKey) {
       clear();
+      for (const credit of credits) {
+        credit.hidden = credit.dataset.exampleCredit !== exampleKey;
+      }
       shown = { result, archiveUrl: URL.createObjectURL(archive) };
       reading.replaceChildren(result.article);
       xml.textContent = result.xml;

@@ -1,5 +1,14 @@
 ---
 import "./jats-article.css";
+import { EXAMPLES } from "../../data/examples";
+
+const MAX_AUTHORS_NAMED = 3;
+
+function formatAuthors(authors: string[]): string {
+  return authors.length > MAX_AUTHORS_NAMED
+    ? `${authors.slice(0, MAX_AUTHORS_NAMED).join(", ")} et al.`
+    : authors.join(", ");
+}
 
 const VIEWS = [
   { id: "html", label: "HTML" },
@@ -32,6 +41,15 @@ const VIEWS = [
       </span>
     </a>
   </div>
+  {EXAMPLES.map(({ key, credit }) => (
+    <p class="demo-result__credit text-xs" data-example-credit={key} hidden>
+      Example: <cite lang={credit.lang}>{credit.title}</cite>, by{" "}
+      {formatAuthors(credit.authors)}, {credit.publisher},{" "}
+      <a href={credit.url}>{credit.url}</a>, under{" "}
+      <a href={credit.license.url}>{credit.license.name}</a>. Converted to JATS
+      by ScienceBeam ahead of time.
+    </p>
+  ))}
   <div
     class="demo-result__panel"
     role="tabpanel"
@@ -91,6 +109,12 @@ const VIEWS = [
   .demo-tabs__tab[aria-selected="true"] {
     background: var(--color-action-primary-bg);
     color: var(--color-action-primary-text);
+  }
+
+  .demo-result__credit {
+    margin-block-end: var(--space-stack-md);
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
   }
 
   .demo-result__panel:focus-visible {

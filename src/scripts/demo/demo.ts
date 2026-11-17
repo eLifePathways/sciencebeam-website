@@ -146,6 +146,34 @@ export function setUpDemo(root: HTMLElement): void {
     }
   }
 
+  let loadingExample = false;
+
+  async function showExample(button: HTMLElement) {
+    const { example: key, exampleUrl } = button.dataset;
+    if (loadingExample || !key || !exampleUrl) {
+      return;
+    }
+    loadingExample = true;
+    try {
+      const response = await fetch(exampleUrl);
+      if (!response.ok) {
+        throw new Error(`The example answered ${response.status}`);
+      }
+      const archive = await response.blob();
+      const result = await readResult(archive);
+      setState({ name: "done" });
+      resultView.show(result, archive, `${key}.jats.zip`, key);
+    } catch {
+      setState({ name: "error", kind: "unknown" });
+    } finally {
+      loadingExample = false;
+    }
+  }
+
+  for (const button of root.querySelectorAll<HTMLElement>("[data-example]")) {
+    button.addEventListener("click", () => void showExample(button));
+  }
+
   fileInput.addEventListener("change", () => {
     const file = fileInput.files?.[0];
     if (file) {

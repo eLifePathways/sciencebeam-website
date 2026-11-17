@@ -1,0 +1,125 @@
+{
+  "$comment": "The demo's example files. Hand-maintained: what each example is called, which PDF it was made from, and who to credit for it. Each is keyed by its DOI with `/` replaced by `_`, which also names its output file. `make examples` turns each PDF into the parser output under public/examples, and records how in example-results.json. The PDFs are not part of the site; the credit comes from each paper's published metadata, not from what the parser extracted.",
+  "examples": [
+    {
+      "key": "10.1101_2023.03.02.530774",
+      "label": "Neuroscience preprint",
+      "source": {
+        "file": "10.1101_2023.03.02.530774.pdf",
+        "sha256": "7b164fac9f27b6ebb3c3a2fec0de37bd7ad88d2c047a327fcc3e0d6a48bdaf31",
+        "dataset": {
+          "name": "elifepathways/sciencebeam-dataset-biorxiv",
+          "release": "v1.0.0",
+          "split": "validation",
+          "url": "https://huggingface.co/datasets/elifepathways/sciencebeam-dataset-biorxiv"
+        }
+      },
+      "credit": {
+        "title": "Combined statistical-biophysical modeling links ion channel genes to physiology of cortical neuron types",
+        "lang": "en",
+        "authors": [
+          "Yves Bernaerts",
+          "Michael Deistler",
+          "Pedro J. Gonçalves",
+          "Jonas Beck",
+          "Marcel Stimberg",
+          "Federico Scala",
+          "Andreas S. Tolias",
+          "Jakob Macke",
+          "Dmitry Kobak",
+          "Philipp Berens"
+        ],
+        "publisher": "bioRxiv",
+        "doi": "10.1101/2023.03.02.530774",
+        "url": "https://doi.org/10.1101/2023.03.02.530774",
+        "license": {
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      }
+    },
+    {
+      "key": "10.1101_2020.10.13.334532",
+      "label": "Microbiology preprint",
+      "source": {
+        "file": "10.1101_2020.10.13.334532.pdf",
+        "sha256": "cea71d69a451622df1d6262f637abdc657f6143aa9323cfc8b73eb95ba82e631",
+        "dataset": {
+          "name": "elifepathways/sciencebeam-dataset-biorxiv",
+          "release": "v1.0.0",
+          "split": "validation",
+          "url": "https://huggingface.co/datasets/elifepathways/sciencebeam-dataset-biorxiv"
+        }
+      },
+      "credit": {
+        "title": "Sequential infection with influenza A virus followed by severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) leads to more severe disease and encephalitis in a mouse model of COVID-19",
+        "lang": "en",
+        "authors": [
+          "Jordan J. Clark",
+          "Rebekah Penrice-Randal",
+          "Parul Sharma",
+          "Anja Kipar",
+          "Xiaofeng Dong",
+          "Shaun H. Pennington",
+          "Amy E. Marriott",
+          "Stefano Colombo",
+          "Andrew Davidson",
+          "Maia Kavanagh Williamson",
+          "David A. Matthews",
+          "Lance Turtle",
+          "Tessa Prince",
+          "Grant L. Hughes",
+          "Edward I. Patterson",
+          "Ghada Shawli",
+          "Daniele F. Mega",
+          "Krishanthi Subramaniam",
+          "Jo Sharp",
+          "Lynn McLaughlin",
+          "En-Min Zhou",
+          "Joseph D. Turner",
+          "Giancarlo Biagini",
+          "Andrew Owen",
+          "Julian A. Hiscox",
+          "James P. Stewart"
+        ],
+        "publisher": "bioRxiv",
+        "doi": "10.1101/2020.10.13.334532",
+        "url": "https://doi.org/10.1101/2020.10.13.334532",
+        "license": {
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      }
+    },
+    {
+      "key": "10.1590_scielopreprints.375",
+      "label": "Spanish-language preprint",
+      "source": {
+        "file": "PPR458799.pdf",
+        "sha256": "1b2f3f9a0b5a26154a51aa4ce8ede0d800c5f32e5db57028a89b5655fba3a698",
+        "dataset": {
+          "name": "elifepathways/sciencebeam-dataset-scielo-preprints",
+          "release": "v3.0.0",
+          "split": "validation",
+          "url": "https://huggingface.co/datasets/elifepathways/sciencebeam-dataset-scielo-preprints"
+        }
+      },
+      "credit": {
+        "title": "Sobre la Escasa Transparencia en Los Documentos Técnicos Para el Tratamiento de Pacientes Con COVID-19 en Perú",
+        "lang": "es",
+        "authors": [
+          "Alvaro Taype-Rondan",
+          "Percy Herrera-Añazco",
+          "Germán Málaga"
+        ],
+        "publisher": "SciELO Preprints",
+        "doi": "10.1590/scielopreprints.375",
+        "url": "https://doi.org/10.1590/scielopreprints.375",
+        "license": {
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      }
+    }
+  ]
+}

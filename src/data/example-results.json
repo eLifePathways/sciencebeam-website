@@ -1,0 +1,26 @@
+{
+  "10.1101_2023.03.02.530774": {
+    "file": "examples/10.1101_2023.03.02.530774.jats.zip",
+    "mediaType": "application/vnd.jats+xml+zip",
+    "sha256": "50139ba7dfdc06429fbf4b0895e2def98418e9f3b4aa0db0661af3d7c0dad211",
+    "profileRequested": "recommended",
+    "profile": "delft_all_scielo_preprints_ore",
+    "profileDigest": "4d14e9c9acc5"
+  },
+  "10.1101_2020.10.13.334532": {
+    "file": "examples/10.1101_2020.10.13.334532.jats.zip",
+    "mediaType": "application/vnd.jats+xml+zip",
+    "sha256": "9b0c1b19c857e795dd9df5230c9db0c2e94fe7c23b4ecf2cd07284770fc8ed57",
+    "profileRequested": "recommended",
+    "profile": "delft_all_scielo_preprints_ore",
+    "profileDigest": "4d14e9c9acc5"
+  },
+  "10.1590_scielopreprints.375": {
+    "file": "examples/10.1590_scielopreprints.375.jats.zip",
+    "mediaType": "application/vnd.jats+xml+zip",
+    "sha256": "fbc52bb7fa405107327b687cae53255e853b27cb23e664f5ace789990f559eb0",
+    "profileRequested": "recommended",
+    "profile": "delft_all_scielo_preprints_ore",
+    "profileDigest": "4d14e9c9acc5"
+  }
+}
