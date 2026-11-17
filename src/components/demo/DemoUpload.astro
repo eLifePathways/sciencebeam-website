@@ -1,5 +1,4 @@
 ---
-// The precomputed examples are wired up with the real parser (step 7).
 const EXAMPLES = [
   { key: "10.1101_2023.03.02.530774", label: "Neuroscience preprint" },
   { key: "10.1101_2020.10.13.334532", label: "Microbiology preprint" },
@@ -7,7 +6,7 @@ const EXAMPLES = [
 ];
 ---
 
-<section class="demo-upload" aria-label="Convert a file">
+<div class="demo-upload" data-demo-choose>
   <div class="demo-upload__cards">
     <div class="demo-card demo-card--upload">
       <p id="upload-hint">Choose a PDF file</p>
@@ -52,19 +51,15 @@ const EXAMPLES = [
     </a>
     .
   </p>
-</section>
+</div>
 
 <style>
   .demo-upload {
-    --demo-card-width: 446px;
-    --demo-card-min-height: 298px;
-    --demo-card-gap: 20px;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--space-stack-md);
-    padding-inline: var(--layout-gutter);
+    width: 100%;
   }
 
   .demo-upload__cards {
@@ -131,12 +126,6 @@ const EXAMPLES = [
   @media (max-width: 900px) {
     .demo-upload__cards {
       grid-template-columns: minmax(0, var(--demo-card-width));
-    }
-  }
-
-  @media (max-width: 600px) {
-    .demo-upload {
-      --demo-card-min-height: 220px;
     }
   }
 </style>

@@ -46,6 +46,15 @@
         "text": {
           "$value": "{color.grey.900}"
         }
+      },
+      "on-error": {
+        "bg": {
+          "$value": "{color.red.100}"
+        },
+        "text": {
+          "$value": "{color.grey.900}"
+        },
+        "$description": "The button inside an error message"
       }
     },
     "border": {
@@ -58,6 +67,21 @@
       "ring": {
         "$value": "{color.grey.900}",
         "$description": "Keyboard focus outline"
+      }
+    },
+    "status": {
+      "error": {
+        "surface": {
+          "$value": "{color.red.50}",
+          "$description": "Error message background"
+        },
+        "border": {
+          "$value": "{color.red.900}"
+        },
+        "text": {
+          "$value": "{color.red.900}",
+          "$description": "The error message's \"Error.\" label"
+        }
       }
     }
   },
@@ -252,6 +276,10 @@
     "$type": "dimension",
     "active": {
       "$value": "{border-width.2}"
+    },
+    "status": {
+      "$value": "{border-width.2}",
+      "$description": "Border of the demo's status and error messages"
     }
   },
   "layout": {

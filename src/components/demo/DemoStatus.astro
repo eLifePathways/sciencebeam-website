@@ -1,0 +1,64 @@
+<div class="demo-status" data-demo-status hidden>
+  <p class="demo-status__message">
+    <strong class="demo-status__label" data-demo-status-label></strong>{" "}
+    <span class="demo-status__detail" data-demo-status-detail></span>
+  </p>
+  <button
+    class="button button--secondary demo-status__action"
+    type="button"
+    data-demo-status-action
+  ></button>
+</div>
+
+<style>
+  .demo-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-stack-md);
+    width: 100%;
+    max-width: calc((2 * var(--demo-card-width)) + var(--demo-card-gap));
+    padding: var(--space-6) var(--space-stack-lg);
+    border: var(--border-width-status) solid transparent;
+    border-radius: var(--radius-card);
+    background: var(--color-surface-subtle);
+  }
+
+  .demo-status__label {
+    margin-inline-end: var(--space-stack-xs);
+    font-size: var(--type-body-lg-size);
+    line-height: var(--type-body-lg-line-height);
+    font-weight: var(--type-weight-semibold);
+  }
+
+  .demo-status__detail {
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-line-height);
+  }
+
+  .demo-status__action {
+    flex-shrink: 0;
+  }
+
+  .demo-status--error {
+    border-color: var(--color-status-error-border);
+    background: var(--color-status-error-surface);
+  }
+
+  .demo-status--error .demo-status__label {
+    color: var(--color-status-error-text);
+  }
+
+  .demo-status--error .demo-status__action {
+    background: var(--color-action-on-error-bg);
+    color: var(--color-action-on-error-text);
+  }
+
+  @media (max-width: 600px) {
+    .demo-status {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: var(--space-stack-md);
+    }
+  }
+</style>

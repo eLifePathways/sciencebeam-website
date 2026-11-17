@@ -1,0 +1,49 @@
+---
+import DemoStatus from "./DemoStatus.astro";
+import DemoUpload from "./DemoUpload.astro";
+
+const parserUrl = (import.meta.env.PUBLIC_PARSER_URL ?? "/api").replace(
+  /\/+$/,
+  "",
+);
+---
+
+<section
+  class="demo"
+  aria-label="Convert a file"
+  data-demo
+  data-parser-url={parserUrl}
+>
+  <DemoUpload />
+  <DemoStatus />
+  <p class="visually-hidden" aria-live="polite" data-demo-announce></p>
+  <p class="visually-hidden" role="alert" data-demo-alert></p>
+</section>
+
+<script>
+  import { setUpDemo } from "../../scripts/demo/demo";
+
+  const root = document.querySelector<HTMLElement>("[data-demo]");
+  if (root) {
+    setUpDemo(root);
+  }
+</script>
+
+<style>
+  .demo {
+    --demo-card-width: 446px;
+    --demo-card-min-height: 298px;
+    --demo-card-gap: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: var(--layout-gutter);
+  }
+
+  @media (max-width: 600px) {
+    .demo {
+      --demo-card-min-height: 220px;
+    }
+  }
+</style>

@@ -1,0 +1,172 @@
+import { expect, test, type Page } from "@playwright/test";
+import { expectNoAxeViolations } from "./accessibility.ts";
+import { useFakeParser } from "./fake-parser.ts";
+
+const PDF = {
+  name: "manuscript.pdf",
+  mimeType: "application/pdf",
+  buffer: Buffer.from("%PDF-1.7\n%%EOF\n"),
+};
+
+const NOT_PDF = {
+  name: "manuscript.pdf",
+  mimeType: "application/pdf",
+  buffer: Buffer.from("Not really a PDF"),
+};
+
+const START = new Date("2026-01-01T09:00:00Z").getTime();
+
+async function openDemo(page: Page) {
+  await page.clock.install({ time: START });
+  const parser = await useFakeParser(page);
+  await page.goto("/demo/");
+  // Time only moves when the test moves it
+  await page.clock.pauseAt(START + 1000);
+  return parser;
+}
+
+const fileInput = (page: Page) => page.locator('input[type="file"]');
+const status = (page: Page) => page.locator("[data-demo-status]");
+
+async function expectState(page: Page, name: string) {
+  // Lets the announcement's short delay pass
+  await page.clock.runFor(200);
+  await expect(page).toHaveScreenshot(`demo-${name}.png`, { fullPage: true });
+  // axe needs timers
+  await page.clock.resume();
+  await expectNoAxeViolations(page);
+}
+
+test.describe("demo states", () => {
+  test("uploading", async ({ page }) => {
+    await openDemo(page);
+    await fileInput(page).setInputFiles(PDF);
+    await page.clock.runFor(6000);
+    await expect(status(page)).toContainText("Uploading… 6 seconds.");
+    await expect(page.getByRole("button", { name: "Cancel" })).toBeFocused();
+    await expectState(page, "uploading");
+  });
+
+  test("converting", async ({ page }) => {
+    const parser = await openDemo(page);
+    await fileInput(page).setInputFiles(PDF);
+    await parser.finishUpload();
+    await page.clock.runFor(124_000);
+    await expect(status(page)).toContainText("Converting… 124 seconds.");
+    await expect(status(page)).toContainText("The first upload can take");
+    await expectState(page, "converting");
+  });
+
+  test("done", async ({ page }) => {
+    const parser = await openDemo(page);
+    await fileInput(page).setInputFiles(PDF);
+    await parser.finishUpload();
+    await parser.respond(200);
+    await expect(status(page)).toContainText("Done.");
+    await expect(
+      page.getByRole("button", { name: "Try another file" }),
+    ).toBeFocused();
+    await expectState(page, "done");
+  });
+
+  test("error: not a PDF", async ({ page }) => {
+    await openDemo(page);
+    await fileInput(page).setInputFiles(NOT_PDF);
+    await expect(status(page)).toContainText("Please only upload PDF files.");
+    await expect(page.getByRole("button", { name: "Try again" })).toBeFocused();
+    await expectState(page, "error-not-pdf");
+  });
+
+  test("error: unknown", async ({ page }) => {
+    const parser = await openDemo(page);
+    await fileInput(page).setInputFiles(PDF);
+    await parser.finishUpload();
+    await parser.respond(500);
+    await expect(status(page)).toContainText("An unknown error occurred.");
+    await expectState(page, "error-unknown");
+  });
+});
+
+test.describe("demo behaviour", () => {
+  test.beforeEach(({}, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "wide",
+      "Behaviour does not depend on the width",
+    );
+  });
+
+  test("asks the parser for the archive, using the recommended profile", async ({
+    page,
+  }) => {
+    const parser = await openDemo(page);
+    await fileInput(page).setInputFiles(PDF);
+    const request = await parser.lastRequest();
+    expect(request.url).toBe("/api/convert?profile=recommended");
+    expect(request.headers.Accept).toBe("application/vnd.jats+xml+zip");
+  });
+
+  test("cancel stops the request and goes back to choosing a file", async ({
+    page,
+  }) => {
+    const parser = await openDemo(page);
+    await fileInput(page).setInputFiles(PDF);
+    await page.getByRole("button", { name: "Cancel" }).click();
+    expect((await parser.lastRequest()).aborted).toBe(true);
+    await expect(status(page)).toBeHidden();
+    await expect(fileInput(page)).toBeFocused();
+  });
+
+  test("try again goes back to choosing a file", async ({ page }) => {
+    await openDemo(page);
+    await fileInput(page).setInputFiles(NOT_PDF);
+    await page.getByRole("button", { name: "Try again" }).click();
+    await expect(status(page)).toBeHidden();
+    await expect(fileInput(page)).toBeFocused();
+    await expect(page.locator("[data-demo-alert]")).toBeEmpty();
+  });
+
+  test("announces each state", async ({ page }) => {
+    const parser = await openDemo(page);
+    const announcer = page.locator("[data-demo-announce]");
+    await fileInput(page).setInputFiles(PDF);
+    await page.clock.runFor(200);
+    await expect(announcer).toHaveText("Uploading");
+    await parser.finishUpload();
+    await page.clock.runFor(200);
+    await expect(announcer).toHaveText("Converting");
+    // The ticking seconds stay out of the live region
+    await page.clock.runFor(5000);
+    await expect(announcer).toHaveText("Converting");
+    await parser.respond(200);
+    await page.clock.runFor(200);
+    await expect(announcer).toHaveText(
+      "Done. Your extracted version is below.",
+    );
+  });
+
+  for (const [statusCode, message] of [
+    [400, "This PDF could not be read."],
+    [413, "This file is too large for the demo."],
+    [429, "The demo has had too many files to convert."],
+    [503, "ScienceBeam is not available at the moment."],
+    [504, "The conversion took too long."],
+  ] as const) {
+    test(`explains a ${statusCode} response`, async ({ page }) => {
+      const parser = await openDemo(page);
+      await fileInput(page).setInputFiles(PDF);
+      await parser.respond(statusCode);
+      await page.clock.runFor(200);
+      await expect(page.getByRole("alert")).toContainText(message);
+    });
+  }
+
+  test("explains a failed request", async ({ page }) => {
+    const parser = await openDemo(page);
+    await fileInput(page).setInputFiles(PDF);
+    await parser.fail();
+    await page.clock.runFor(200);
+    await expect(page.getByRole("alert")).toContainText(
+      "An unknown error occurred.",
+    );
+  });
+});

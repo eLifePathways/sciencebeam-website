@@ -16,6 +16,12 @@ make dev
 `make clean` removes `dist/` and the Astro cache. Each target installs the
 dependencies first if `pnpm-lock.yaml` has changed.
 
+The demo sends files to the parser API at `/api` on the site's own host. The
+dev server forwards `/api` to a parser at `http://localhost:8080/api`; set
+`PARSER_BASE_URL` to use another. A build for a parser on another host sets
+`PUBLIC_PARSER_URL`, and that parser has to allow the site's origin
+(`cors.allowed_origins`).
+
 ## Checks
 
 - `make check` formats with Prettier and lints the CSS with stylelint

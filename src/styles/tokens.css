@@ -12,6 +12,9 @@
   --color-grey-200: #E7E7EE;
   --color-grey-400: #AFAFAF;
   --color-grey-900: #2E2E36;
+  --color-red-50: #FCF7F9;
+  --color-red-100: #F7DFE9;
+  --color-red-900: #8B0000;
   --font-family-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
@@ -83,8 +86,13 @@
   --color-action-primary-text: var(--color-white);
   --color-action-secondary-bg: var(--color-grey-200);
   --color-action-secondary-text: var(--color-grey-900);
+  --color-action-on-error-bg: var(--color-red-100);
+  --color-action-on-error-text: var(--color-grey-900);
   --color-border-active: var(--color-grey-900);
   --color-focus-ring: var(--color-grey-900);
+  --color-status-error-surface: var(--color-red-50);
+  --color-status-error-border: var(--color-red-900);
+  --color-status-error-text: var(--color-red-900);
   --font-family-base: var(--font-family-sans);
   --type-weight-regular: var(--font-weight-regular);
   --type-weight-semibold: var(--font-weight-semibold);
@@ -114,6 +122,7 @@
   --radius-panel: var(--radius-lg);
   --radius-button: var(--radius-pill);
   --border-width-active: var(--border-width-2);
+  --border-width-status: var(--border-width-2);
   --layout-panel-inset: var(--space-7);
   --layout-gutter: var(--space-10);
   --layout-content: var(--size-964);
