@@ -1,4 +1,7 @@
+.astro/
 node_modules/
 dist/
-.astro/
+visual-regression/test-results/
+visual-regression/html_report/
+.vrt-image
 .DS_Store
