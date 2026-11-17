@@ -3,6 +3,11 @@ import type { ConvertErrorKind } from "./convert";
 export type DemoErrorKind = ConvertErrorKind | "not-pdf";
 
 export const STATUS_TEXT = {
+  "loading-example": {
+    label: "Loading the example…",
+    action: "Cancel",
+    announce: "Loading the example",
+  },
   uploading: { label: "Uploading…", action: "Cancel", announce: "Uploading" },
   converting: {
     label: "Converting…",

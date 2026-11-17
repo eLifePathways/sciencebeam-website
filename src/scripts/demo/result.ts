@@ -77,6 +77,7 @@ export async function readResult(archive: Blob): Promise<Result> {
   const viewModel = parseJatsViewModel(xml);
   const imageUrls = await getImageUrls(entries, getGraphicHrefs(viewModel));
   const article = renderArticleViewModel(viewModel, document, {
+    headingLevel: 2,
     getAssetUrl: (href: string) => imageUrls.get(href) ?? null,
   });
   return {

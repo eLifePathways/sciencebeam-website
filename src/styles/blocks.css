@@ -61,6 +61,13 @@
   min-width: 152px;
 }
 
+/* Forced colours drop the background, which is all that marks a button */
+@media (forced-colors: active) {
+  .button {
+    border: var(--border-width-subtle) solid ButtonText;
+  }
+}
+
 .button-group {
   display: flex;
   flex-wrap: wrap;

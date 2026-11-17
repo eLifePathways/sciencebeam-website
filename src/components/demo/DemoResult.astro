@@ -111,6 +111,18 @@ const VIEWS = [
     color: var(--color-action-primary-text);
   }
 
+  @media (forced-colors: active) {
+    .demo-tabs {
+      border: var(--border-width-subtle) solid ButtonText;
+    }
+
+    .demo-tabs__tab[aria-selected="true"] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+
   .demo-result__credit {
     margin-block-end: var(--space-stack-md);
     color: var(--color-text-muted);

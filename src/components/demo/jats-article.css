@@ -7,28 +7,21 @@
   line-height: var(--type-sm-line-height);
 }
 
-.jats-article h1 {
-  margin-block-end: var(--space-stack-sm);
-  font-size: var(--type-body-lg-size);
-  line-height: var(--type-body-lg-line-height);
-}
-
-.jats-article h2 {
+.jats-article :is(h2, h3) {
   margin-block: var(--space-stack-md) var(--space-stack-xs);
   font-size: var(--type-body-size);
   line-height: var(--type-body-line-height);
 }
 
-.jats-article h2.jats-title {
-  margin-block-start: 0;
-}
-
-.jats-article h3,
-.jats-article h4,
-.jats-article h5,
-.jats-article h6 {
+.jats-article :is(h4, h5, h6) {
   margin-block: var(--space-stack-sm) var(--space-stack-xs);
   font-size: var(--type-sm-size);
+}
+
+.jats-article > .jats-title {
+  margin-block: 0 var(--space-stack-sm);
+  font-size: var(--type-body-lg-size);
+  line-height: var(--type-body-lg-line-height);
 }
 
 .jats-article p {

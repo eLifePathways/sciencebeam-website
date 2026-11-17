@@ -93,6 +93,17 @@ test.describe("demo states", () => {
     await expectState(page, "example");
   });
 
+  test("loading an example", async ({ page }) => {
+    await openDemo(page);
+    await page.route("**/examples/*.jats.zip", () => {});
+    await page
+      .getByRole("button", { name: "Spanish-language preprint" })
+      .click();
+    await expect(status(page)).toContainText("Loading the example…");
+    await expect(page.getByRole("button", { name: "Cancel" })).toBeFocused();
+    await expectState(page, "loading-example");
+  });
+
   test("error: not a PDF", async ({ page }) => {
     await openDemo(page);
     await fileInput(page).setInputFiles(NOT_PDF);
@@ -193,8 +204,8 @@ test.describe("demo behaviour", () => {
     await expect(
       page.getByRole("button", { name: "Try another file" }),
     ).toBeFocused();
-    await expect(page.getByRole("heading", { level: 1 }).last()).toHaveText(
-      /A small article/,
+    await expect(page.locator(".jats-article > .jats-title")).toContainText(
+      "A small article",
     );
     await expect(page.locator(".jats-graphic-image")).toHaveAttribute(
       "src",
@@ -247,7 +258,7 @@ test.describe("demo behaviour", () => {
   }) => {
     const parser = await openDemo(page);
     await page.getByRole("button", { name: "Neuroscience preprint" }).click();
-    await expect(page.locator(".jats-article h1")).toContainText(
+    await expect(page.locator(".jats-article > .jats-title")).toContainText(
       "Combined statistical-biophysical modeling",
     );
     const credit = page.locator("[data-example-credit]:visible");
@@ -261,6 +272,51 @@ test.describe("demo behaviour", () => {
       "10.1101_2023.03.02.530774.jats.zip",
     );
     expect(await parser.requestCount()).toBe(0);
+  });
+
+  test("cancel stops loading an example", async ({ page }) => {
+    await openDemo(page);
+    await page.route("**/examples/*.jats.zip", () => {});
+    await page.getByRole("button", { name: "Neuroscience preprint" }).click();
+    await page.getByRole("button", { name: "Cancel" }).click();
+    await expect(status(page)).toBeHidden();
+    await expect(fileInput(page)).toBeFocused();
+  });
+
+  test("puts the article under the page's heading", async ({ page }) => {
+    await showResult(page);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Try the ScienceBeam demo",
+    );
+    await expect(page.locator(".jats-article > .jats-title")).toHaveJSProperty(
+      "tagName",
+      "H2",
+    );
+  });
+
+  test("describes a figure by its label, not its file name", async ({
+    page,
+  }) => {
+    await showResult(page);
+    await expect(page.locator(".jats-graphic-image")).toHaveAttribute(
+      "alt",
+      "Figure 1",
+    );
+  });
+
+  test("keeps buttons and the selected tab visible in forced colours", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await showResult(page);
+    const style = (name: string) =>
+      page
+        .getByRole("tab", { name })
+        .evaluate((tab) => getComputedStyle(tab).backgroundColor);
+    expect(await style("HTML")).not.toBe(await style("Tags"));
+    await expect(
+      page.getByRole("button", { name: "Try another file" }),
+    ).toHaveCSS("border-top-style", "solid");
   });
 
   test("hides the credit for a file of your own", async ({ page }) => {

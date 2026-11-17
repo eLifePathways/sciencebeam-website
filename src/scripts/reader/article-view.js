@@ -5,7 +5,9 @@
  * what they are called, which one they are and where they came from -- and
  * draws it, so a second format is a second reader rather than a second page.
  *
- * `renderArticleViewModel` takes an optional `{getAssetUrl}`, which is asked
+ * `renderArticleViewModel` takes an optional `{getAssetUrl, headingLevel}`.
+ * `headingLevel` is the level of the article's title, 1 unless the page has
+ * a heading of its own above the article. `getAssetUrl` is asked
  * for a figure's graphic by the name the document gives it. Where the figures
  * travel beside the XML, as they do in the archive the service answers with,
  * that is what puts them on the page. `getGraphicReferences` names what a
@@ -90,7 +92,21 @@ function appendCaption(parent, block) {
   block.paragraphs.forEach((paragraph) => appendParagraph(caption, paragraph));
 }
 
-function appendGraphic(parent, graphic, options) {
+function getHeadingTag(level, options) {
+  return 'h' + Math.min(level + (options.headingLevel || 1) - 1, 6);
+}
+
+// A label is usually just the number, which says nothing on its own.
+function getGraphicAlt(block) {
+  const kind = block.type === 'table' ? 'Table' : 'Figure';
+  const label = block.heading && block.heading.text;
+  if (label) {
+    return /^\d+$/.test(label) ? kind + ' ' + label : label;
+  }
+  return (block.title && block.title.text) || kind;
+}
+
+function appendGraphic(parent, graphic, options, alt) {
   const element = appendElement(parent, 'div', 'jats-graphic', graphic);
   if (!graphic.href) {
     appendElement(element, 'span', 'jats-graphic-name').textContent = (
@@ -105,20 +121,25 @@ function appendGraphic(parent, graphic, options) {
   }
   const image = appendElement(element, 'img', 'jats-graphic-image');
   image.setAttribute('src', url);
-  image.setAttribute('alt', graphic.href);
+  // The file name is shown beside the image; what it is a picture of is not.
+  image.setAttribute('alt', alt);
   appendElement(element, 'span', 'jats-graphic-name').textContent = graphic.href;
 }
 
 function appendFigure(parent, block, options) {
   const figure = appendElement(parent, 'figure', 'jats-figure', block);
   appendCaption(figure, block);
-  block.graphics.forEach((graphic) => appendGraphic(figure, graphic, options));
+  block.graphics.forEach(
+    (graphic) => appendGraphic(figure, graphic, options, getGraphicAlt(block))
+  );
 }
 
 function appendTable(parent, block, options) {
   const figure = appendElement(parent, 'figure', 'jats-table', block);
   appendCaption(figure, block);
-  (block.graphics || []).forEach((graphic) => appendGraphic(figure, graphic, options));
+  (block.graphics || []).forEach(
+    (graphic) => appendGraphic(figure, graphic, options, getGraphicAlt(block))
+  );
   if (!block.rows.length) {
     return;
   }
@@ -148,7 +169,7 @@ function appendBlocks(parent, blocks, level, options) {
 
 function appendSection(parent, section, level, options) {
   const element = appendElement(parent, 'section', 'jats-section', section);
-  appendValue(element, section.title, 'h' + Math.min(level, 6));
+  appendValue(element, section.title, getHeadingTag(level, options));
   appendBlocks(element, section.blocks, level + 1, options);
 }
 
@@ -331,11 +352,11 @@ function appendReference(parent, reference) {
   }
 }
 
-function appendReferences(parent, references) {
+function appendReferences(parent, references, options) {
   if (!references.length) {
     return;
   }
-  appendElement(parent, 'h2', '').textContent = 'References';
+  appendElement(parent, getHeadingTag(2, options), '').textContent = 'References';
   const list = appendElement(parent, 'ol', 'jats-references');
   references.forEach((reference) => appendReference(list, reference));
 }
@@ -359,10 +380,13 @@ export function renderArticleViewModel(viewModel, document, options) {
   appendValue(article, viewModel.journal, 'p', 'jats-journal');
   if (viewModel.titles.length) {
     viewModel.titles.forEach(
-      (value, index) => appendTitle(article, value, index === 0 ? 'h1' : 'h2')
+      (value, index) => appendTitle(
+        article, value, getHeadingTag(index === 0 ? 1 : 2, renderOptions)
+      )
     );
   } else {
-    appendElement(article, 'h1', '').textContent = 'Untitled';
+    appendElement(article, getHeadingTag(1, renderOptions), '')
+      .textContent = 'Untitled';
   }
   appendAuthors(article, viewModel);
   viewModel.abstracts.forEach((abstract) => {
@@ -370,8 +394,8 @@ export function renderArticleViewModel(viewModel, document, options) {
       article, 'section', 'jats-abstract', abstract
     );
     const heading = abstract.title
-      ? appendValue(section, abstract.title, 'h2')
-      : appendElement(section, 'h2', '');
+      ? appendValue(section, abstract.title, getHeadingTag(2, renderOptions))
+      : appendElement(section, getHeadingTag(2, renderOptions), '');
     if (!abstract.title) {
       // The word is this page's, not the document's, so it says so itself.
       heading.textContent = 'Abstract';
@@ -391,11 +415,12 @@ export function renderArticleViewModel(viewModel, document, options) {
     const section = appendElement(
       article, 'section', 'jats-ack', { label: 'ack' }
     );
-    appendElement(section, 'h2', '').textContent = 'Acknowledgements';
+    appendElement(section, getHeadingTag(2, renderOptions), '')
+      .textContent = 'Acknowledgements';
     appendBlocks(section, viewModel.acknowledgements, 3, renderOptions);
   }
   appendBlocks(article, viewModel.appendices, 2, renderOptions);
-  appendReferences(article, viewModel.references);
+  appendReferences(article, viewModel.references, renderOptions);
   return article;
 }
 

@@ -14,6 +14,7 @@ import { setUpResultView } from "./result-view";
 
 type State =
   | { name: "choose" }
+  | { name: "loading-example" }
   | { name: "uploading" | "converting"; startedAt: number }
   | { name: "error"; kind: DemoErrorKind }
   | { name: "done" };
@@ -90,6 +91,10 @@ export function setUpDemo(root: HTMLElement): void {
         ticker = window.setInterval(showElapsed, 1000);
         say(announcer, STATUS_TEXT[state.name].announce);
         break;
+      case "loading-example":
+        statusDetail.textContent = "";
+        say(announcer, STATUS_TEXT[state.name].announce);
+        break;
       case "error":
         statusDetail.textContent = ERROR_MESSAGES[state.kind];
         say(alertRegion, `${text.label} ${statusDetail.textContent}`);
@@ -110,29 +115,24 @@ export function setUpDemo(root: HTMLElement): void {
     render();
   }
 
-  async function start(file: File) {
-    if (!(await looksLikePdf(file))) {
-      setState({ name: "error", kind: "not-pdf" });
-      return;
-    }
-    const startedAt = Date.now();
+  async function showArchive(
+    first: State,
+    getArchive: (signal: AbortSignal) => Promise<Blob>,
+    filename: string,
+    exampleKey?: string,
+  ) {
     const thisRequest = new AbortController();
     request = thisRequest;
-    setState({ name: "uploading", startedAt });
+    setState(first);
     try {
-      const archive = await convert({
-        url: convertUrl,
-        file,
-        signal: thisRequest.signal,
-        onUploaded: () => setState({ name: "converting", startedAt }),
-      });
+      const archive = await getArchive(thisRequest.signal);
       const result = await readResult(archive);
       if (thisRequest.signal.aborted) {
         result.release();
         return;
       }
       setState({ name: "done" });
-      resultView.show(result, archive, archiveFilename(file));
+      resultView.show(result, archive, filename, exampleKey);
     } catch (error) {
       if (thisRequest.signal.aborted) {
         return;
@@ -146,28 +146,42 @@ export function setUpDemo(root: HTMLElement): void {
     }
   }
 
-  let loadingExample = false;
+  async function convertFile(file: File) {
+    if (!(await looksLikePdf(file))) {
+      setState({ name: "error", kind: "not-pdf" });
+      return;
+    }
+    const startedAt = Date.now();
+    await showArchive(
+      { name: "uploading", startedAt },
+      (signal) =>
+        convert({
+          url: convertUrl,
+          file,
+          signal,
+          onUploaded: () => setState({ name: "converting", startedAt }),
+        }),
+      archiveFilename(file),
+    );
+  }
 
   async function showExample(button: HTMLElement) {
     const { example: key, exampleUrl } = button.dataset;
-    if (loadingExample || !key || !exampleUrl) {
+    if (!key || !exampleUrl) {
       return;
     }
-    loadingExample = true;
-    try {
-      const response = await fetch(exampleUrl);
-      if (!response.ok) {
-        throw new Error(`The example answered ${response.status}`);
-      }
-      const archive = await response.blob();
-      const result = await readResult(archive);
-      setState({ name: "done" });
-      resultView.show(result, archive, `${key}.jats.zip`, key);
-    } catch {
-      setState({ name: "error", kind: "unknown" });
-    } finally {
-      loadingExample = false;
-    }
+    await showArchive(
+      { name: "loading-example" },
+      async (signal) => {
+        const response = await fetch(exampleUrl, { signal });
+        if (!response.ok) {
+          throw new Error(`The example answered ${response.status}`);
+        }
+        return response.blob();
+      },
+      `${key}.jats.zip`,
+      key,
+    );
   }
 
   for (const button of root.querySelectorAll<HTMLElement>("[data-example]")) {
@@ -177,7 +191,7 @@ export function setUpDemo(root: HTMLElement): void {
   fileInput.addEventListener("change", () => {
     const file = fileInput.files?.[0];
     if (file) {
-      void start(file);
+      void convertFile(file);
     }
   });
 
