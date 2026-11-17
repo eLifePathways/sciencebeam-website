@@ -44,6 +44,12 @@ should change.
   AA. `make vrt-reference` updates the baselines after an intended change, and
   `make vrt-report` reopens the last report.
 
+GitHub Actions runs these on every pull request and push to `main`
+(`.github/workflows/ci.yml`): `make prettier-check`, `make lint`,
+`make tokens-check` and `make build`, then `make vrt-test-no-report`. When the
+screenshots or axe fail, the report and the differing screenshots are kept as
+the run's `visual-regression` artifact.
+
 ## Design tokens
 
 The colours, type and spacing are [DTCG](https://www.designtokens.org/) design

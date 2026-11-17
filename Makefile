@@ -1,4 +1,4 @@
-.PHONY: dev build preview clean tokens tokens-check examples lint lint-fix prettier check vrt-reference vrt-test vrt-report vrt-test-no-report
+.PHONY: dev build preview clean tokens tokens-check examples lint lint-fix prettier prettier-check check vrt-reference vrt-test vrt-report vrt-test-no-report
 
 VRT_IMAGE := sciencebeam-website-vrt
 
@@ -41,6 +41,9 @@ lint-fix: node_modules
 
 prettier: node_modules
 	pnpm prettier --write src/. scripts/ visual-regression/
+
+prettier-check: node_modules
+	pnpm prettier --check src/. scripts/ visual-regression/
 
 check: prettier lint
 
