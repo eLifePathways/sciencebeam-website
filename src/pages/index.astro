@@ -1,9 +1,54 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Feature from "../components/home/Feature.astro";
+import FeatureColumns from "../components/home/FeatureColumns.astro";
+import Hero from "../components/home/Hero.astro";
+import Intro from "../components/home/Intro.astro";
+import Partner from "../components/home/Partner.astro";
 ---
 
-<BaseLayout title="ScienceBeam">
-  <div class="container">
-    <h1>ScienceBeam</h1>
-  </div>
+<BaseLayout
+  title="ScienceBeam — Faster manuscript conversion for publishers"
+  description="Turn research manuscript files into structured JATS XML for scientific publishing."
+  heroFollows
+>
+  <Hero />
+  <Intro />
+  <FeatureColumns>
+    <Feature
+      id="why-heading"
+      heading="Why use ScienceBeam?"
+      ctaLabel="Try the demo"
+      ctaHref="#"
+      ctaTodo="Demo page not built yet"
+    >
+      <p>
+        A PDF is easy for people to read but hard for computers to understand.
+        To be indexed, archived and found, an article also needs a structured
+        file that labels each part.
+      </p>
+      <p>
+        Making that file is usually done by hand or paid out to specialist
+        suppliers, which can be too slow and expensive for smaller publishers.
+      </p>
+    </Feature>
+    <Feature
+      id="how-heading"
+      heading="How it works"
+      ctaLabel="Find out more"
+      ctaHref="https://elifepathways.org"
+      ctaTodo="Confirm destination"
+    >
+      <p>
+        Send files to the ScienceBeam API, and get back labelled JATS XML,
+        figure files and more from the endpoint. Once the API is ready you can
+        register for a key and integrate the API into your own tools.
+      </p>
+      <p>
+        Development is in progress, but you can find out more about the project
+        and progress from eLifePathways, and get in touch to register interest.
+      </p>
+    </Feature>
+  </FeatureColumns>
+  <Partner />
 </BaseLayout>

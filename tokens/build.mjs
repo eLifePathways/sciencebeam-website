@@ -1,20 +1,13 @@
 /**
- * ScienceBeam token build — dependency-free.
- * Run from the project root:  make tokens  (node tokens/build.mjs)
+ * Writes src/styles/tokens.css from the DTCG JSON in tokens/ (`make tokens`).
  *
- * Reads:  tokens/primitives.json
- *         tokens/semantic.light.json
- *         tokens/semantic.dark.json   (optional; not created yet)
- * Writes: src/styles/tokens.css
- *
- * Output rules:
- * - Every token becomes a CSS custom property named by its path: color.text.default → --color-text-default
- * - Semantic tokens point at primitives with var(), so a theme only needs to override semantics.
- * - $extensions["sciencebeam.responsive"] { lg, sm } become overrides inside
- *   @media (max-width: 1200px) and @media (max-width: 600px).
- * - semantic.dark.json, if present, is emitted as [data-theme="dark"] { ... }.
- *
- * Format is DTCG, so Style Dictionary can replace this script later without changing the JSON.
+ * - Each token becomes a custom property named by its path:
+ *   color.text.default → --color-text-default.
+ * - Semantic tokens refer to primitives with var(), so a theme only overrides
+ *   the semantic layer.
+ * - $extensions["sciencebeam.responsive"] { lg, sm } become overrides at
+ *   max-width 1200px and 600px.
+ * - semantic.dark.json, if present, becomes [data-theme="dark"] { ... }.
  */
 import fs from 'node:fs';
 import path from 'node:path';

@@ -1,19 +1,20 @@
-/**
- * Composition: page shell, panels, containers, section rhythm.
- * Desktop-first: defaults are for large screens; tokens.css swaps
- * values at max-width 1200px and max-width 600px.
- */
-
-/* Page shell — every page sits inside the panel inset */
 .page {
   display: flex;
   flex-direction: column;
   gap: var(--layout-section-gap);
   min-height: 100svh;
   padding: var(--layout-panel-inset);
+
+  /* Here rather than in SiteHeader, so the hero can subtract it */
+  --site-header-height: 98px;
 }
 
-/* Rounded panel (hero, header bar, footer). Full width of the viewport minus the inset — no max width. */
+@media (max-width: 600px) {
+  .page {
+    --site-header-height: 66px;
+  }
+}
+
 .panel {
   width: 100%;
   border-radius: var(--radius-panel);
@@ -28,12 +29,22 @@
   color: var(--color-text-on-inverse);
 }
 
-/* Fills the viewport, minus the inset above and below */
 .panel--fill {
   min-height: calc(100svh - (2 * var(--layout-panel-inset)));
 }
 
-/* Centered content columns */
+/* Joins two panels into one, so the header and the hero can look like one
+   panel but stay separate landmarks. */
+.panel--join-end {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.panel--join-start {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
 .container {
   width: 100%;
   max-width: calc(var(--layout-content) + (2 * var(--layout-gutter)));
@@ -45,7 +56,7 @@
   max-width: calc(var(--layout-content-wide) + (2 * var(--layout-gutter)));
 }
 
-/* Main grows so the footer sits at the bottom on short pages */
+/* Keeps the footer at the bottom of short pages */
 .page > main {
   display: flex;
   flex-direction: column;
@@ -53,13 +64,10 @@
   gap: var(--layout-section-gap);
 }
 
-/* Push the footer down by the same rhythm, but not on short pages
-   where main already fills the space */
 .page > .site-footer {
   margin-block-start: auto;
 }
 
-/* Inner pages: tighter rhythm between sections inside main */
 .page > main.main--compact {
   gap: var(--space-stack-3xl);
 }

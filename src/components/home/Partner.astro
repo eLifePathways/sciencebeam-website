@@ -1,0 +1,85 @@
+---
+import pathwaysLogo from "../../assets/logo/elife-pathways-logo.svg";
+---
+
+<div class="container">
+  <section class="partner" aria-label="eLife Pathways">
+    <a class="partner__logo" href="https://elifepathways.org">
+      <img
+        src={pathwaysLogo.src}
+        width={pathwaysLogo.width}
+        height={pathwaysLogo.height}
+        alt="eLife Pathways"
+      />
+    </a>
+    <div class="partner__content">
+      <div class="prose">
+        <p>
+          ScienceBeam is an open-source project created and maintained by eLife
+          Pathways, a technology initiative from{" "}
+          <a href="https://elifesciences.org">elifesciences.org</a>.
+        </p>
+        <p>
+          Our products and services are open-source and free-to-use. We also
+          offer integration and maintenance services for organisations looking
+          for expert technology support. Get in touch via elifepathways.org.
+        </p>
+      </div>
+      <a class="button button--primary" href="https://elifepathways.org">
+        Visit elifepathways.org
+      </a>
+    </div>
+  </section>
+</div>
+
+<style>
+  .partner {
+    --partner-logo-width: 273px;
+
+    display: grid;
+    grid-template-columns: var(--partner-logo-width) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--layout-column-gap);
+    padding-block-start: var(--space-stack-xs);
+  }
+
+  .partner__logo {
+    display: block;
+    width: var(--partner-logo-width);
+  }
+
+  .partner__logo img {
+    width: 100%;
+    height: auto;
+  }
+
+  .partner__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-stack-xl);
+  }
+
+  .partner__content .prose > * + * {
+    margin-block-start: var(--space-stack-md);
+  }
+
+  @media (max-width: 1200px) {
+    .partner {
+      --partner-logo-width: 220px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .partner {
+      --partner-logo-width: 200px;
+
+      grid-template-columns: 1fr;
+      gap: var(--space-stack-lg);
+    }
+
+    .partner__content {
+      gap: var(--space-stack-lg);
+    }
+  }
+</style>

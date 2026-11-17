@@ -1,10 +1,4 @@
 ---
-/**
- * The site's top bar: logo and main navigation.
- *
- * Logo and nav stay side by side at every width. At 400px and below the logo
- * drops its wordmark, which leaves room for the three links at 320px.
- */
 import Logo from "../assets/logo/sciencebeam-logo.svg";
 import LogoMark from "../assets/logo/sciencebeam-mark.svg";
 
@@ -15,8 +9,6 @@ interface Props {
 const { class: className } = Astro.props;
 const path = Astro.url.pathname;
 
-// About and Contact have no pages yet, and the demo is still to be built, so
-// they point nowhere for now, as in the prototype.
 const NAV_ITEMS = [
   { label: "Demo", href: "#", todo: "Demo page not built yet" },
   { label: "About", href: "#", todo: "About page not designed yet" },
@@ -53,7 +45,6 @@ const NAV_ITEMS = [
 
 <style>
   .site-header {
-    --site-header-height: 98px;
     --site-header-logo-width: 156px;
     --site-header-mark-width: 30px;
 
@@ -105,17 +96,14 @@ const NAV_ITEMS = [
     border-block-end-color: var(--color-border-active);
   }
 
-  /* Tablet */
   @media (max-width: 1200px) {
     .site-header {
       padding-inline: var(--layout-gutter);
     }
   }
 
-  /* Mobile: shorter bar, tighter nav */
   @media (max-width: 600px) {
     .site-header {
-      --site-header-height: 66px;
       --site-header-logo-width: 132px;
     }
 
@@ -124,8 +112,6 @@ const NAV_ITEMS = [
     }
   }
 
-  /* Small mobile (breakpoint.xs, 400px): mark only, 14px nav.
-     Link height stays 42px (10 + 22 + 10) so tap targets don't shrink. */
   @media (max-width: 400px) {
     .site-header__logo-full {
       display: none;
@@ -135,6 +121,7 @@ const NAV_ITEMS = [
       display: block;
     }
 
+    /* Smaller text, same padding: the tap target stays 42px tall */
     .site-nav__link {
       font-size: var(--type-sm-size);
       line-height: var(--type-sm-line-height);

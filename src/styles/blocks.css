@@ -1,8 +1,3 @@
-/**
- * Blocks shared across components. A block used by one component lives in
- * that component's own <style>.
- */
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -28,4 +23,47 @@
 
 .skip-link:focus {
   transform: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-button-y) var(--space-button-x);
+  border: 0;
+  border-radius: var(--radius-button);
+  font: inherit;
+  font-size: var(--type-ui-size);
+  line-height: var(--type-ui-line-height);
+  font-weight: var(--type-weight-semibold);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 120ms ease;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+.button--primary {
+  background: var(--color-action-primary-bg);
+  color: var(--color-action-primary-text);
+}
+
+.button--secondary {
+  background: var(--color-action-secondary-bg);
+  color: var(--color-action-secondary-text);
+}
+
+.button--fixed {
+  min-width: 152px;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-stack-sm);
 }

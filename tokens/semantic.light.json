@@ -57,7 +57,7 @@
     "focus": {
       "ring": {
         "$value": "{color.grey.900}",
-        "$description": "Keyboard focus outline. Not in Figma; added for accessibility."
+        "$description": "Keyboard focus outline"
       }
     }
   },
@@ -308,7 +308,7 @@
     },
     "column-gap": {
       "$value": "{space.11}",
-      "$description": "Gap between two-column content (90px in Figma)",
+      "$description": "Gap between two-column content",
       "$extensions": {
         "sciencebeam.responsive": {
           "lg": "{space.9}",
@@ -348,7 +348,7 @@
       },
       "y": {
         "$value": "10px",
-        "$description": "Matches Figma exactly so button height is 42px"
+        "$description": "Makes buttons 42px tall"
       }
     }
   }

@@ -1,0 +1,45 @@
+---
+interface Props {
+  id: string;
+  heading: string;
+  ctaLabel: string;
+  ctaHref: string;
+  ctaTodo?: string;
+}
+
+const { id, heading, ctaLabel, ctaHref, ctaTodo } = Astro.props;
+---
+
+<section class="feature" aria-labelledby={id}>
+  <div class="feature__content">
+    <h2 id={id}>{heading}</h2>
+    <div class="prose">
+      <slot />
+    </div>
+  </div>
+  <a class="button button--primary" href={ctaHref} data-todo={ctaTodo}>
+    {ctaLabel}
+  </a>
+</section>
+
+<style>
+  .feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-stack-lg);
+  }
+
+  .feature__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-stack-md);
+  }
+
+  @media (max-width: 600px) {
+    .feature {
+      gap: var(--space-stack-md);
+    }
+  }
+</style>
