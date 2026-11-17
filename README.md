@@ -26,3 +26,14 @@ dependencies first if `pnpm-lock.yaml` has changed.
   and an [axe](https://github.com/dequelabs/axe-core) check against WCAG 2.2
   AA. `make vrt-reference` updates the baselines after an intended change, and
   `make vrt-report` reopens the last report.
+
+## Design tokens
+
+The colours, type and spacing are [DTCG](https://www.designtokens.org/) design
+tokens in `tokens/`. `make tokens` generates `src/styles/tokens.css` from them;
+the generated file is committed, and `make tokens-check` fails if it is out of
+date. Components use the semantic tokens, not the primitives.
+
+The global CSS follows the Pathways layers, imported in order by
+`src/styles/main.css`: `reset`, `tokens`, `typography`, `composition` and
+`blocks`. Component styles live in each component's `<style>` block.

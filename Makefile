@@ -1,4 +1,4 @@
-.PHONY: dev build preview clean lint lint-fix prettier check vrt-reference vrt-test vrt-report vrt-test-no-report
+.PHONY: dev build preview clean tokens tokens-check lint lint-fix prettier check vrt-reference vrt-test vrt-report vrt-test-no-report
 
 VRT_IMAGE := sciencebeam-website-vrt
 
@@ -13,6 +13,16 @@ preview: build
 
 clean:
 	rm -rf dist .astro
+
+# The design tokens are JSON in tokens/; src/styles/tokens.css is generated
+# from them and committed, so the site builds without this step.
+tokens:
+	node tokens/build.mjs
+
+# Fails when tokens.css is not what the JSON generates, i.e. it was edited by
+# hand or not regenerated.
+tokens-check: tokens
+	git diff --exit-code -- src/styles/tokens.css
 
 lint: node_modules
 	npx stylelint --allow-empty-input 'src/**/*.css'

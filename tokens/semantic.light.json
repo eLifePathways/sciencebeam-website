@@ -1,0 +1,355 @@
+{
+  "$description": "ScienceBeam semantic tokens, light theme. Named by role, not by colour, so a future semantic.dark.json can use the same keys. Components reference only these. Responsive overrides live in $extensions.sciencebeam.responsive (lg = max-width 1200px, sm = max-width 600px).",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "page": {
+        "$value": "{color.white}",
+        "$description": "Page background"
+      },
+      "subtle": {
+        "$value": "{color.grey.50}",
+        "$description": "Hero panel, header bar, demo cards"
+      },
+      "inverse": {
+        "$value": "{color.grey.900}",
+        "$description": "Footer panel. Light in dark mode."
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{color.grey.900}",
+        "$description": "All body and heading text"
+      },
+      "on-inverse": {
+        "$value": "{color.white}",
+        "$description": "Text on surface.inverse"
+      },
+      "on-inverse-muted": {
+        "$value": "{color.grey.400}",
+        "$description": "Copyright and legal links in the footer"
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{color.grey.900}"
+        },
+        "text": {
+          "$value": "{color.white}"
+        }
+      },
+      "secondary": {
+        "bg": {
+          "$value": "{color.grey.200}"
+        },
+        "text": {
+          "$value": "{color.grey.900}"
+        }
+      }
+    },
+    "border": {
+      "active": {
+        "$value": "{color.grey.900}",
+        "$description": "Current page underline in the nav"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.grey.900}",
+        "$description": "Keyboard focus outline. Not in Figma; added for accessibility."
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "base": {
+        "$type": "fontFamily",
+        "$value": "{font.family.sans}"
+      }
+    }
+  },
+  "type": {
+    "$type": "dimension",
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": "{font.weight.regular}"
+      },
+      "semibold": {
+        "$value": "{font.weight.semibold}"
+      }
+    },
+    "display": {
+      "$description": "Homepage hero heading. SemiBold.",
+      "size": {
+        "$value": "{font.size.66}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "lg": "{font.size.56}",
+            "sm": "{font.size.40}"
+          }
+        }
+      },
+      "line-height": {
+        "$value": "{font.line-height.65}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "lg": "{font.line-height.56}",
+            "sm": "{font.line-height.44}"
+          }
+        }
+      }
+    },
+    "h1": {
+      "$description": "Page heading on inner pages (demo). SemiBold.",
+      "size": {
+        "$value": "{font.size.56}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "lg": "{font.size.48}",
+            "sm": "{font.size.32}"
+          }
+        }
+      },
+      "line-height": {
+        "$value": "{font.line-height.50}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "lg": "{font.line-height.50}",
+            "sm": "{font.line-height.36}"
+          }
+        }
+      }
+    },
+    "h2": {
+      "$description": "Section heading. SemiBold.",
+      "size": {
+        "$value": "{font.size.24}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.32}"
+      }
+    },
+    "lead": {
+      "$description": "Intro statement. SemiBold.",
+      "size": {
+        "$value": "{font.size.22}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "sm": "{font.size.20}"
+          }
+        }
+      },
+      "line-height": {
+        "$value": "{font.line-height.30}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "sm": "{font.line-height.28}"
+          }
+        }
+      }
+    },
+    "subtitle": {
+      "$description": "Hero subtitle. Regular.",
+      "size": {
+        "$value": "{font.size.20}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "sm": "{font.size.18}"
+          }
+        }
+      },
+      "line-height": {
+        "$value": "{font.line-height.26}"
+      }
+    },
+    "body-lg": {
+      "$description": "Main body copy. Regular.",
+      "size": {
+        "$value": "{font.size.18}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "sm": "{font.size.16}"
+          }
+        }
+      },
+      "line-height": {
+        "$value": "{font.line-height.28}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "sm": "{font.line-height.26}"
+          }
+        }
+      }
+    },
+    "body": {
+      "$description": "Footer copy, hero credits. Regular.",
+      "size": {
+        "$value": "{font.size.16}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.26}"
+      }
+    },
+    "ui": {
+      "$description": "Buttons and nav links. SemiBold.",
+      "size": {
+        "$value": "{font.size.16}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.22}"
+      }
+    },
+    "sm": {
+      "$description": "Footer meta (copyright, privacy, terms). Regular.",
+      "size": {
+        "$value": "{font.size.14}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.22}"
+      }
+    },
+    "xs": {
+      "$description": "Demo disclaimer. Regular.",
+      "size": {
+        "$value": "{font.size.13}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.26}"
+      }
+    },
+    "legal": {
+      "$description": "Company registration text. Regular.",
+      "size": {
+        "$value": "{font.size.12}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.22}"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "card": {
+      "$value": "{radius.md}",
+      "$description": "Demo cards"
+    },
+    "panel": {
+      "$value": "{radius.lg}",
+      "$description": "Hero panel, header bar, footer",
+      "$extensions": {
+        "sciencebeam.responsive": {
+          "sm": "{radius.md}"
+        }
+      }
+    },
+    "button": {
+      "$value": "{radius.pill}"
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "active": {
+      "$value": "{border-width.2}"
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "panel-inset": {
+      "$value": "{space.7}",
+      "$description": "Gap between viewport edge and rounded panels",
+      "$extensions": {
+        "sciencebeam.responsive": {
+          "lg": "{space.5}",
+          "sm": "{space.3}"
+        }
+      }
+    },
+    "gutter": {
+      "$value": "{space.10}",
+      "$description": "Inner horizontal padding of panels and page content",
+      "$extensions": {
+        "sciencebeam.responsive": {
+          "lg": "{space.6}",
+          "sm": "{space.4}"
+        }
+      }
+    },
+    "content": {
+      "$value": "{size.964}",
+      "$description": "Main content column (two-column sections, eLife Pathways block)"
+    },
+    "content-wide": {
+      "$value": "{size.1024}",
+      "$description": "Demo page heading area"
+    },
+    "measure-hero": {
+      "$value": "{size.787}",
+      "$description": "Hero heading block"
+    },
+    "measure-credits": {
+      "$value": "{size.721}",
+      "$description": "Hero credits line"
+    },
+    "measure-intro": {
+      "$value": "{size.609}",
+      "$description": "Intro statement"
+    },
+    "section-gap": {
+      "$value": "{space.14}",
+      "$description": "Vertical space between homepage sections",
+      "$extensions": {
+        "sciencebeam.responsive": {
+          "lg": "{space.12}",
+          "sm": "{space.10}"
+        }
+      }
+    },
+    "column-gap": {
+      "$value": "{space.11}",
+      "$description": "Gap between two-column content (90px in Figma)",
+      "$extensions": {
+        "sciencebeam.responsive": {
+          "lg": "{space.9}",
+          "sm": "{space.8}"
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "stack": {
+      "xs": {
+        "$value": "{space.2}"
+      },
+      "sm": {
+        "$value": "{space.3}"
+      },
+      "md": {
+        "$value": "{space.5}"
+      },
+      "lg": {
+        "$value": "{space.7}"
+      },
+      "xl": {
+        "$value": "{space.8}"
+      },
+      "2xl": {
+        "$value": "{space.10}"
+      },
+      "3xl": {
+        "$value": "{space.12}"
+      }
+    },
+    "button": {
+      "x": {
+        "$value": "{space.5}"
+      },
+      "y": {
+        "$value": "10px",
+        "$description": "Matches Figma exactly so button height is 42px"
+      }
+    }
+  }
+}

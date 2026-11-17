@@ -1,0 +1,45 @@
+/**
+ * Reset: box sizing, margins, element and body defaults.
+ * Uses semantic tokens only.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  /* iOS Safari still only knows the prefixed one */
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px; /* breakpoint.min */
+  background: var(--color-surface-page);
+  color: var(--color-text-default);
+  font-family: var(--font-family-base);
+  font-weight: var(--type-weight-regular);
+  font-size: var(--type-body-lg-size);
+  line-height: var(--type-body-lg-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

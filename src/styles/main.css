@@ -1,0 +1,9 @@
+/**
+ * Global styles, in the same layers as the eLife Pathways website.
+ * Component styles live in each component's own <style> block.
+ */
+@import url("reset.css");
+@import url("tokens.css");
+@import url("typography.css");
+@import url("composition.css");
+@import url("blocks.css");

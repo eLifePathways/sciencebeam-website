@@ -1,0 +1,157 @@
+---
+/**
+ * The site's footer: an inverse panel with the logo, what ScienceBeam is and
+ * who publishes it, and the copyright and legal links.
+ */
+import Logo from "../assets/logo/sciencebeam-logo.svg";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer panel panel--inverse">
+  <div class="site-footer__main">
+    <a class="site-footer__logo" href="/" aria-label="ScienceBeam home">
+      <Logo aria-hidden="true" focusable="false" />
+    </a>
+    <div class="site-footer__about">
+      <p class="text-body">
+        ScienceBeam is an open-source project created and maintained by{" "}
+        <a href="https://elifepathways.org">eLife Pathways</a>, a technology
+        initiative from{" "}
+        <a href="https://elifesciences.org">elifesciences.org</a>.
+      </p>
+      <p class="text-legal">
+        eLife Sciences Publications, Ltd is a limited liability non-profit
+        non-stock corporation incorporated in the State of Delaware, USA, with
+        company number 5030732, and is registered in the UK with company number
+        FC030576 and branch number BR015634 at the address: eLife Sciences
+        Publications, Ltd, 95 Regent Street, Cambridge CB2 1AW, UK
+      </p>
+    </div>
+  </div>
+  <div class="site-footer__meta text-sm">
+    <p>&copy;{year} eLife Sciences Publications Ltd.</p>
+    <ul class="site-footer__links">
+      <li>
+        <a href="#" data-todo="Privacy page">
+          Privacy
+        </a>
+      </li>
+      <li>
+        <a href="#" data-todo="Terms of use page">
+          Terms of use
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    --site-footer-logo-width: 400px;
+    --site-footer-text-width: 535px;
+    --site-footer-padding-top: 137px; /* Figma */
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-stack-3xl);
+    padding: var(--site-footer-padding-top) var(--space-stack-lg)
+      var(--space-stack-lg);
+  }
+
+  .site-footer__main {
+    display: grid;
+    grid-template-columns: auto var(--site-footer-text-width);
+    justify-content: space-between;
+    align-items: start;
+    gap: var(--layout-column-gap);
+    width: 100%;
+    max-width: 1176px;
+    margin-inline: auto;
+    padding-inline: var(--space-stack-lg);
+  }
+
+  .site-footer__logo {
+    display: block;
+    color: var(--color-text-on-inverse);
+  }
+
+  .site-footer__logo svg {
+    width: var(--site-footer-logo-width);
+    height: auto;
+  }
+
+  .site-footer__about {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-stack-md);
+  }
+
+  .site-footer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-stack-sm);
+    color: var(--color-text-on-inverse-muted);
+  }
+
+  .site-footer__links {
+    display: flex;
+    gap: var(--space-stack-xs);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__links li + li::before {
+    content: "|";
+    margin-inline-end: var(--space-stack-xs);
+  }
+
+  .site-footer__links a {
+    text-decoration: none;
+  }
+
+  .site-footer__links a:hover {
+    text-decoration: underline;
+  }
+
+  .site-footer :focus-visible {
+    outline-color: var(--color-text-on-inverse);
+  }
+
+  @media (max-width: 1200px) {
+    .site-footer {
+      --site-footer-logo-width: 300px;
+      --site-footer-text-width: minmax(0, 535px);
+
+      --site-footer-padding-top: var(--space-stack-2xl);
+
+      padding: var(--site-footer-padding-top) var(--layout-gutter)
+        var(--layout-gutter);
+      gap: var(--space-stack-2xl);
+    }
+
+    .site-footer__main {
+      padding-inline: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .site-footer {
+      --site-footer-logo-width: 220px;
+
+      --site-footer-padding-top: var(--space-stack-xl);
+
+      gap: var(--space-stack-xl);
+    }
+
+    .site-footer__main {
+      grid-template-columns: 1fr;
+      gap: var(--space-stack-lg);
+    }
+
+    .site-footer__meta {
+      flex-direction: column;
+    }
+  }
+</style>

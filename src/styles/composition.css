@@ -1,0 +1,65 @@
+/**
+ * Composition: page shell, panels, containers, section rhythm.
+ * Desktop-first: defaults are for large screens; tokens.css swaps
+ * values at max-width 1200px and max-width 600px.
+ */
+
+/* Page shell — every page sits inside the panel inset */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-section-gap);
+  min-height: 100svh;
+  padding: var(--layout-panel-inset);
+}
+
+/* Rounded panel (hero, header bar, footer). Full width of the viewport minus the inset — no max width. */
+.panel {
+  width: 100%;
+  border-radius: var(--radius-panel);
+}
+
+.panel--subtle {
+  background: var(--color-surface-subtle);
+}
+
+.panel--inverse {
+  background: var(--color-surface-inverse);
+  color: var(--color-text-on-inverse);
+}
+
+/* Fills the viewport, minus the inset above and below */
+.panel--fill {
+  min-height: calc(100svh - (2 * var(--layout-panel-inset)));
+}
+
+/* Centered content columns */
+.container {
+  width: 100%;
+  max-width: calc(var(--layout-content) + (2 * var(--layout-gutter)));
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+
+.container--wide {
+  max-width: calc(var(--layout-content-wide) + (2 * var(--layout-gutter)));
+}
+
+/* Main grows so the footer sits at the bottom on short pages */
+.page > main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--layout-section-gap);
+}
+
+/* Push the footer down by the same rhythm, but not on short pages
+   where main already fills the space */
+.page > .site-footer {
+  margin-block-start: auto;
+}
+
+/* Inner pages: tighter rhythm between sections inside main */
+.page > main.main--compact {
+  gap: var(--space-stack-3xl);
+}

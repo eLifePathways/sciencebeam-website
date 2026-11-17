@@ -1,0 +1,143 @@
+---
+/**
+ * The site's top bar: logo and main navigation.
+ *
+ * Logo and nav stay side by side at every width. At 400px and below the logo
+ * drops its wordmark, which leaves room for the three links at 320px.
+ */
+import Logo from "../assets/logo/sciencebeam-logo.svg";
+import LogoMark from "../assets/logo/sciencebeam-mark.svg";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const path = Astro.url.pathname;
+
+// About and Contact have no pages yet, and the demo is still to be built, so
+// they point nowhere for now, as in the prototype.
+const NAV_ITEMS = [
+  { label: "Demo", href: "#", todo: "Demo page not built yet" },
+  { label: "About", href: "#", todo: "About page not designed yet" },
+  { label: "Contact", href: "#", todo: "Contact page not designed yet" },
+];
+---
+
+<header class:list={["site-header", className]}>
+  <a class="site-header__logo" href="/" aria-label="ScienceBeam home">
+    <Logo class="site-header__logo-full" aria-hidden="true" focusable="false" />
+    <LogoMark
+      class="site-header__logo-mark"
+      aria-hidden="true"
+      focusable="false"
+    />
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <ul class="site-nav__list">
+      {NAV_ITEMS.map((item) => (
+        <li>
+          <a
+            class="site-nav__link"
+            href={item.href}
+            aria-current={item.href === path ? "page" : undefined}
+            data-todo={item.todo}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    --site-header-height: 98px;
+    --site-header-logo-width: 156px;
+    --site-header-mark-width: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-stack-md);
+    min-height: var(--site-header-height);
+    padding-inline: var(--space-stack-lg);
+  }
+
+  .site-header__logo {
+    display: block;
+    flex-shrink: 0;
+    color: var(--color-text-default);
+  }
+
+  .site-header__logo-full {
+    width: var(--site-header-logo-width);
+    height: auto;
+  }
+
+  .site-header__logo-mark {
+    display: none;
+    width: var(--site-header-mark-width);
+    height: auto;
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: var(--space-stack-md);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav__link {
+    display: block;
+    padding-block: var(--space-button-y);
+    border-block-end: var(--border-width-active) solid transparent;
+    font-size: var(--type-ui-size);
+    line-height: var(--type-ui-line-height);
+    font-weight: var(--type-weight-semibold);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link[aria-current="page"] {
+    border-block-end-color: var(--color-border-active);
+  }
+
+  /* Tablet */
+  @media (max-width: 1200px) {
+    .site-header {
+      padding-inline: var(--layout-gutter);
+    }
+  }
+
+  /* Mobile: shorter bar, tighter nav */
+  @media (max-width: 600px) {
+    .site-header {
+      --site-header-height: 66px;
+      --site-header-logo-width: 132px;
+    }
+
+    .site-nav__list {
+      gap: var(--space-stack-sm);
+    }
+  }
+
+  /* Small mobile (breakpoint.xs, 400px): mark only, 14px nav.
+     Link height stays 42px (10 + 22 + 10) so tap targets don't shrink. */
+  @media (max-width: 400px) {
+    .site-header__logo-full {
+      display: none;
+    }
+
+    .site-header__logo-mark {
+      display: block;
+    }
+
+    .site-nav__link {
+      font-size: var(--type-sm-size);
+      line-height: var(--type-sm-line-height);
+    }
+  }
+</style>

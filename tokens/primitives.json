@@ -1,0 +1,232 @@
+{
+  "$description": "ScienceBeam primitive tokens. Raw values only. Components must never reference these directly; use semantic tokens.",
+  "color": {
+    "$type": "color",
+    "white": {
+      "$value": "#FFFFFF"
+    },
+    "grey": {
+      "50": {
+        "$value": "#F8F8FA"
+      },
+      "200": {
+        "$value": "#E7E7EE"
+      },
+      "400": {
+        "$value": "#AFAFAF"
+      },
+      "900": {
+        "$value": "#2E2E36"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": [
+          "Instrument Sans",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif"
+        ]
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "semibold": {
+        "$value": 600
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "12": {
+        "$value": "12px"
+      },
+      "13": {
+        "$value": "13px"
+      },
+      "14": {
+        "$value": "14px"
+      },
+      "16": {
+        "$value": "16px"
+      },
+      "18": {
+        "$value": "18px"
+      },
+      "20": {
+        "$value": "20px"
+      },
+      "22": {
+        "$value": "22px"
+      },
+      "24": {
+        "$value": "24px"
+      },
+      "32": {
+        "$value": "32px"
+      },
+      "40": {
+        "$value": "40px"
+      },
+      "48": {
+        "$value": "48px"
+      },
+      "56": {
+        "$value": "56px"
+      },
+      "66": {
+        "$value": "66px"
+      }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "19": {
+        "$value": "19px"
+      },
+      "22": {
+        "$value": "22px"
+      },
+      "26": {
+        "$value": "26px"
+      },
+      "28": {
+        "$value": "28px"
+      },
+      "30": {
+        "$value": "30px"
+      },
+      "32": {
+        "$value": "32px"
+      },
+      "36": {
+        "$value": "36px"
+      },
+      "44": {
+        "$value": "44px"
+      },
+      "50": {
+        "$value": "50px"
+      },
+      "56": {
+        "$value": "56px"
+      },
+      "65": {
+        "$value": "65px"
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "0": {
+      "$value": "0px"
+    },
+    "1": {
+      "$value": "4px"
+    },
+    "2": {
+      "$value": "8px"
+    },
+    "3": {
+      "$value": "12px"
+    },
+    "4": {
+      "$value": "16px"
+    },
+    "5": {
+      "$value": "24px"
+    },
+    "6": {
+      "$value": "32px"
+    },
+    "7": {
+      "$value": "40px"
+    },
+    "8": {
+      "$value": "48px"
+    },
+    "9": {
+      "$value": "64px"
+    },
+    "10": {
+      "$value": "80px"
+    },
+    "11": {
+      "$value": "96px"
+    },
+    "12": {
+      "$value": "128px"
+    },
+    "13": {
+      "$value": "160px"
+    },
+    "14": {
+      "$value": "240px"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "md": {
+      "$value": "10px"
+    },
+    "lg": {
+      "$value": "20px"
+    },
+    "pill": {
+      "$value": "999px"
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "2": {
+      "$value": "2px"
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "320": {
+      "$value": "320px"
+    },
+    "609": {
+      "$value": "609px"
+    },
+    "721": {
+      "$value": "721px"
+    },
+    "787": {
+      "$value": "787px"
+    },
+    "964": {
+      "$value": "964px"
+    },
+    "1024": {
+      "$value": "1024px"
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "CSS custom properties can't be used inside @media queries. These are the source of truth; media queries use the literal values with a comment.",
+    "lg": {
+      "$value": "1200px"
+    },
+    "md": {
+      "$value": "900px",
+      "$description": "Two-column content sections stack"
+    },
+    "sm": {
+      "$value": "600px"
+    },
+    "xs": {
+      "$value": "400px",
+      "$description": "Header swaps the full logo for the mark"
+    },
+    "min": {
+      "$value": "320px"
+    }
+  }
+}

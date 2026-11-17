@@ -1,0 +1,97 @@
+/**
+ * Typography: the font, links, headings and type roles.
+ * Uses semantic tokens only.
+ */
+
+/* Instrument Sans, self-hosted. latin-ext covers accented names. */
+@import url("@fontsource/instrument-sans/400.css");
+@import url("@fontsource/instrument-sans/600.css");
+
+/* Links inherit colour so they work on any surface */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Headings default to their roles; use .text-* classes to override */
+h1,
+h2,
+h3 {
+  font-weight: var(--type-weight-semibold);
+}
+
+h1 {
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-line-height);
+}
+
+h2 {
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-line-height);
+}
+
+/* Type roles — one class per semantic type token */
+.text-display {
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-line-height);
+  font-weight: var(--type-weight-semibold);
+}
+
+.text-h1 {
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-line-height);
+  font-weight: var(--type-weight-semibold);
+}
+
+.text-h2 {
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-line-height);
+  font-weight: var(--type-weight-semibold);
+}
+
+.text-lead {
+  font-size: var(--type-lead-size);
+  line-height: var(--type-lead-line-height);
+  font-weight: var(--type-weight-semibold);
+}
+
+.text-subtitle {
+  font-size: var(--type-subtitle-size);
+  line-height: var(--type-subtitle-line-height);
+}
+
+.text-body-lg {
+  font-size: var(--type-body-lg-size);
+  line-height: var(--type-body-lg-line-height);
+}
+
+.text-body {
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line-height);
+}
+
+.text-sm {
+  font-size: var(--type-sm-size);
+  line-height: var(--type-sm-line-height);
+}
+
+.text-xs {
+  font-size: var(--type-xs-size);
+  line-height: var(--type-xs-line-height);
+}
+
+.text-legal {
+  font-size: var(--type-legal-size);
+  line-height: var(--type-legal-line-height);
+}
+
+/* Prose: paragraphs separated by one blank line, as in Figma */
+.prose > * + * {
+  margin-block-start: 1lh;
+}
