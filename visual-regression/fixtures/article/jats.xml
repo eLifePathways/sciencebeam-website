@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xmlns:xlink="http://www.w3.org/1999/xlink" article-type="research-article">
+  <front>
+    <article-meta>
+      <title-group>
+        <article-title xml:lang="en">A small article standing in for the parser's output</article-title>
+      </title-group>
+      <contrib-group content-type="author">
+        <contrib contrib-type="person"><name><surname>Doe</surname><given-names>Jane</given-names></name><xref ref-type="aff" rid="aff0"/></contrib>
+        <contrib contrib-type="person"><name><surname>Roe</surname><given-names>Richard</given-names></name><xref ref-type="aff" rid="aff0"/><xref ref-type="aff" rid="aff1"/></contrib>
+      </contrib-group>
+      <aff id="aff0"><institution content-type="orgname">Example University</institution><city>Cambridge</city><country>United Kingdom</country></aff>
+      <aff id="aff1"><institution content-type="orgname">Example Institute</institution><country>Germany</country></aff>
+      <abstract xml:lang="en"><p>An abstract of two sentences. It is here to show how an abstract reads.</p></abstract>
+    </article-meta>
+  </front>
+  <body>
+    <sec>
+      <title>Introduction</title>
+      <p>A paragraph of body text, citing an earlier study.</p>
+      <fig id="fig_0">
+        <label>Figure 1</label>
+        <caption><title>A figure from the archive.</title></caption>
+        <graphic xlink:href="image-1.png"/>
+      </fig>
+    </sec>
+  </body>
+  <back>
+    <ref-list>
+      <ref id="b0"><element-citation publication-type="journal"><person-group person-group-type="author"><name><surname>Smith</surname><given-names>A</given-names></name></person-group><article-title>An earlier study</article-title><source>Journal of Examples</source><year>2020</year></element-citation></ref>
+    </ref-list>
+  </back>
+</article>

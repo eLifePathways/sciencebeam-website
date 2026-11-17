@@ -1,0 +1,229 @@
+/* Adapted from the parser UI's index.css (see src/scripts/reader/README.md).
+   The article is drawn by script, so these rules cannot be scoped to a
+   component. */
+
+.jats-article {
+  font-size: var(--type-sm-size);
+  line-height: var(--type-sm-line-height);
+}
+
+.jats-article h1 {
+  margin-block-end: var(--space-stack-sm);
+  font-size: var(--type-body-lg-size);
+  line-height: var(--type-body-lg-line-height);
+}
+
+.jats-article h2 {
+  margin-block: var(--space-stack-md) var(--space-stack-xs);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line-height);
+}
+
+.jats-article h2.jats-title {
+  margin-block-start: 0;
+}
+
+.jats-article h3,
+.jats-article h4,
+.jats-article h5,
+.jats-article h6 {
+  margin-block: var(--space-stack-sm) var(--space-stack-xs);
+  font-size: var(--type-sm-size);
+}
+
+.jats-article p {
+  margin-block-end: var(--space-stack-sm);
+}
+
+.jats-journal,
+.jats-affiliations,
+.jats-doi,
+.jats-graphic,
+.jats-graphic-name {
+  color: var(--color-text-muted);
+}
+
+.jats-affiliations {
+  margin-block: var(--space-stack-xs) var(--space-stack-md);
+  padding-inline-start: var(--space-stack-md);
+  font-size: var(--type-xs-size);
+}
+
+.jats-abstract {
+  margin-block-end: var(--space-stack-xs);
+}
+
+.jats-figure,
+.jats-table {
+  margin-block: var(--space-stack-md);
+  padding: var(--space-stack-sm);
+  border: var(--border-width-subtle) solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+}
+
+.jats-label {
+  font-weight: var(--type-weight-semibold);
+}
+
+.jats-language {
+  margin-inline-start: var(--space-stack-xs);
+  padding: 0 var(--space-1);
+  border: var(--border-width-subtle) solid var(--color-text-muted);
+  border-radius: 3px;
+  color: var(--color-text-muted);
+  font-size: var(--type-tag-size);
+  font-weight: var(--type-weight-regular);
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.jats-graphic {
+  margin-block-start: var(--space-stack-xs);
+  font-size: var(--type-xs-size);
+}
+
+.jats-graphic-image {
+  max-width: 100%;
+  border: var(--border-width-subtle) solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-page);
+}
+
+.jats-graphic-name {
+  margin-block-start: var(--space-1);
+  font-size: var(--type-legal-size);
+}
+
+.jats-table table {
+  margin-block-start: var(--space-stack-xs);
+  border-collapse: collapse;
+  font-size: var(--type-xs-size);
+}
+
+.jats-table td {
+  padding: var(--space-1) var(--space-stack-xs);
+  border: var(--border-width-subtle) solid var(--color-border-subtle);
+}
+
+.jats-references {
+  padding-inline-start: var(--space-stack-md);
+}
+
+.jats-references li {
+  margin-block-end: var(--space-stack-xs);
+}
+
+.jats-xref {
+  font-weight: var(--type-weight-semibold);
+  text-decoration: none;
+}
+
+.jats-xref::before {
+  content: "[";
+}
+
+.jats-xref::after {
+  content: "]";
+}
+
+.jats-affiliations > li:target {
+  outline: var(--border-width-status) solid var(--color-focus-ring);
+  outline-offset: 2px;
+  background: var(--color-tag-value-bg);
+}
+
+/* Tags: each element's name beside what it holds */
+
+.jats-tag {
+  display: none;
+}
+
+.jats-labelled .jats-tag {
+  display: inline-block;
+  margin-inline-end: var(--space-1);
+  padding: 0 var(--space-1);
+  border-radius: 3px;
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
+  font: var(--type-weight-semibold) var(--type-tag-size) / 1.5
+    var(--font-family-code);
+  vertical-align: 1px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.jats-tag-id {
+  margin-inline-start: var(--space-1);
+  font-weight: var(--type-weight-regular);
+}
+
+.jats-labelled [data-jats] {
+  outline: var(--border-width-subtle) dotted var(--color-border-subtle);
+  outline-offset: 2px;
+}
+
+.jats-labelled .jats-article p,
+.jats-labelled .jats-article li {
+  margin-block-end: var(--space-stack-sm);
+}
+
+.jats-labelled .jats-separator {
+  display: none;
+}
+
+/* One author to a line, inside the group the page now shows */
+.jats-labelled .jats-authors {
+  margin-block-end: var(--space-stack-xs);
+  padding-inline-start: var(--space-stack-sm);
+  border-inline-start: var(--border-width-status) solid
+    var(--color-border-subtle);
+}
+
+.jats-labelled .jats-author {
+  display: block;
+  margin: 0 0 var(--space-1) var(--space-stack-md);
+  padding-inline-start: var(--space-stack-xs);
+  border-inline-start: var(--border-width-status) solid
+    var(--color-border-subtle);
+}
+
+.jats-labelled .jats-affiliations {
+  padding-inline-start: var(--space-5);
+}
+
+.jats-labelled .jats-affiliations > li {
+  margin-block-end: var(--space-1);
+}
+
+/* The parts of an affiliation, not the entry: an entry displayed as anything
+   but a list item loses the number the references point at. */
+.jats-labelled .jats-author [data-jats],
+.jats-labelled .jats-affiliations > li [data-jats] {
+  display: inline-block;
+  padding: 0 3px;
+  outline-offset: 0;
+  background: var(--color-tag-value-bg);
+}
+
+/* Each section indented, with a rule to follow down */
+.jats-labelled .jats-section,
+.jats-labelled .jats-abstract,
+.jats-labelled .jats-ack {
+  margin-block-start: var(--space-stack-md);
+  padding-inline-start: var(--space-stack-sm);
+  border-inline-start: var(--border-width-status) solid
+    var(--color-border-subtle);
+}
+
+.jats-labelled .jats-section > .jats-tag,
+.jats-labelled .jats-abstract > .jats-tag,
+.jats-labelled .jats-ack > .jats-tag,
+.jats-labelled .jats-figure > .jats-tag,
+.jats-labelled .jats-table > .jats-tag {
+  display: table;
+  margin-block-end: 2px;
+}
+
+.jats-labelled .jats-tag + :is(h2, h3, h4, h5, h6, p, figcaption) {
+  margin-block-start: 0;
+}

@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 
 /**
  * Replaces XMLHttpRequest in the page with a fake the test drives, so each
@@ -40,10 +40,11 @@ function installFakeParser() {
       this.upload.dispatchEvent(new Event("load"));
     }
 
-    respond(status: number) {
+    respond(status: number, base64Body = "") {
+      const body = Uint8Array.from(atob(base64Body), (c) => c.charCodeAt(0));
       this.readyState = 4;
       this.status = status;
-      this.response = new Blob(["PK"]);
+      this.response = new Blob([body]);
       this.dispatchEvent(new Event("load"));
     }
 
@@ -67,22 +68,32 @@ interface FakeRequestView {
 
 export async function useFakeParser(page: Page) {
   await page.addInitScript(installFakeParser);
-  const call = (method: string, ...args: unknown[]) =>
-    page.evaluate(
+  // The page checks the file is a PDF before it makes the request
+  const requestMade = () =>
+    expect
+      .poll(() => page.evaluate(() => !!(window as any).fakeParser.last()))
+      .toBe(true);
+  const call = async (method: string, ...args: unknown[]) => {
+    await requestMade();
+    return page.evaluate(
       ([method, args]) => {
         const last = (window as any).fakeParser.last();
         return last[method as string](...(args as unknown[]));
       },
       [method, args] as const,
     );
+  };
   return {
     finishUpload: () => call("finishUpload"),
-    respond: (status: number) => call("respond", status),
+    respond: (status: number, body?: Buffer) =>
+      call("respond", status, body?.toString("base64") ?? ""),
     fail: () => call("fail"),
-    lastRequest: () =>
-      page.evaluate((): FakeRequestView => {
+    lastRequest: async () => {
+      await requestMade();
+      return page.evaluate((): FakeRequestView => {
         const { url, headers, aborted } = (window as any).fakeParser.last();
         return { url, headers, aborted };
-      }),
+      });
+    },
   };
 }

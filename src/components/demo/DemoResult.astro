@@ -1,0 +1,123 @@
+---
+import "./jats-article.css";
+
+const VIEWS = [
+  { id: "html", label: "HTML" },
+  { id: "tags", label: "Tags" },
+  { id: "jats", label: "JATS" },
+];
+---
+
+<div class="demo-result" data-demo-result hidden>
+  <div class="demo-result__bar">
+    <div class="demo-tabs" role="tablist" aria-label="Show the result as">
+      {VIEWS.map((view, index) => (
+        <button
+          class="demo-tabs__tab"
+          type="button"
+          role="tab"
+          id={`demo-tab-${view.id}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          tabindex={index === 0 ? undefined : "-1"}
+          data-view={view.id}
+        >
+          {view.label}
+        </button>
+      ))}
+    </div>
+    <a class="button button--primary" href="#" download data-demo-download>
+      Download
+      <span class="visually-hidden">
+        the JATS XML and figures as a zip file
+      </span>
+    </a>
+  </div>
+  <div
+    class="demo-result__panel"
+    role="tabpanel"
+    tabindex="0"
+    aria-labelledby="demo-tab-html"
+    data-demo-reading
+  ></div>
+  <div
+    class="demo-result__panel"
+    role="tabpanel"
+    tabindex="0"
+    aria-labelledby="demo-tab-jats"
+    hidden
+  >
+    <pre class="demo-result__xml" data-demo-xml></pre>
+  </div>
+</div>
+
+<style>
+  .demo-result {
+    width: 100%;
+    max-width: calc((2 * var(--demo-card-width)) + var(--demo-card-gap));
+    margin-block-start: var(--demo-card-gap);
+    padding: var(--space-stack-lg);
+    border: var(--border-width-subtle) solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+  }
+
+  .demo-result__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-stack-sm);
+    margin-block-end: var(--space-stack-md);
+  }
+
+  .demo-tabs {
+    display: flex;
+    border-radius: var(--radius-button);
+    background: var(--color-action-secondary-bg);
+  }
+
+  .demo-tabs__tab {
+    padding: var(--space-button-y) var(--space-stack-md);
+    border: 0;
+    border-radius: var(--radius-button);
+    background: none;
+    color: var(--color-action-secondary-text);
+    font: inherit;
+    font-size: var(--type-ui-size);
+    line-height: var(--type-ui-line-height);
+    font-weight: var(--type-weight-semibold);
+    cursor: pointer;
+  }
+
+  .demo-tabs__tab[aria-selected="true"] {
+    background: var(--color-action-primary-bg);
+    color: var(--color-action-primary-text);
+  }
+
+  .demo-result__panel:focus-visible {
+    outline-offset: var(--space-stack-xs);
+  }
+
+  .demo-result__xml {
+    margin: 0;
+    font-family: var(--font-family-code);
+    font-size: var(--type-legal-size);
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 600px) {
+    .demo-result {
+      padding: var(--space-stack-md);
+    }
+
+    .demo-tabs {
+      width: 100%;
+    }
+
+    .demo-tabs__tab {
+      flex: 1;
+      padding-inline: var(--space-stack-xs);
+    }
+  }
+</style>

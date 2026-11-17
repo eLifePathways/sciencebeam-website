@@ -1,4 +1,5 @@
 ---
+import DemoResult from "./DemoResult.astro";
 import DemoStatus from "./DemoStatus.astro";
 import DemoUpload from "./DemoUpload.astro";
 
@@ -16,6 +17,7 @@ const parserUrl = (import.meta.env.PUBLIC_PARSER_URL ?? "/api").replace(
 >
   <DemoUpload />
   <DemoStatus />
+  <DemoResult />
   <p class="visually-hidden" aria-live="polite" data-demo-announce></p>
   <p class="visually-hidden" role="alert" data-demo-alert></p>
 </section>

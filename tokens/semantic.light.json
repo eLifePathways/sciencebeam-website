@@ -28,6 +28,10 @@
       "on-inverse-muted": {
         "$value": "{color.grey.400}",
         "$description": "Copyright and legal links in the footer"
+      },
+      "muted": {
+        "$value": "{color.grey.600}",
+        "$description": "Secondary text in the demo's result"
       }
     },
     "action": {
@@ -61,6 +65,10 @@
       "active": {
         "$value": "{color.grey.900}",
         "$description": "Current page underline in the nav"
+      },
+      "subtle": {
+        "$value": "{color.grey.200}",
+        "$description": "Lines inside the demo's result"
       }
     },
     "focus": {
@@ -83,6 +91,18 @@
           "$description": "The error message's \"Error.\" label"
         }
       }
+    },
+    "tag": {
+      "text": {
+        "$value": "{color.indigo.800}"
+      },
+      "bg": {
+        "$value": "{color.indigo.100}"
+      },
+      "value-bg": {
+        "$value": "{color.indigo.50}"
+      },
+      "$description": "The element labels and labelled values in the demo's Tags view"
     }
   },
   "font": {
@@ -90,6 +110,10 @@
       "base": {
         "$type": "fontFamily",
         "$value": "{font.family.sans}"
+      },
+      "code": {
+        "$type": "fontFamily",
+        "$value": "{font.family.mono}"
       }
     }
   },
@@ -251,6 +275,12 @@
       "line-height": {
         "$value": "{font.line-height.22}"
       }
+    },
+    "tag": {
+      "$description": "Element labels in the Tags view",
+      "size": {
+        "$value": "{font.size.10}"
+      }
     }
   },
   "radius": {
@@ -280,6 +310,9 @@
     "status": {
       "$value": "{border-width.2}",
       "$description": "Border of the demo's status and error messages"
+    },
+    "subtle": {
+      "$value": "{border-width.1}"
     }
   },
   "layout": {

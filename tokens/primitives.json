@@ -15,6 +15,9 @@
       "400": {
         "$value": "#AFAFAF"
       },
+      "600": {
+        "$value": "#5E5E6A"
+      },
       "900": {
         "$value": "#2E2E36"
       }
@@ -29,6 +32,17 @@
       "900": {
         "$value": "#8B0000"
       }
+    },
+    "indigo": {
+      "50": {
+        "$value": "#EEF2FF"
+      },
+      "100": {
+        "$value": "#E0E7FF"
+      },
+      "800": {
+        "$value": "#3730A3"
+      }
     }
   },
   "font": {
@@ -42,6 +56,14 @@
           "Segoe UI",
           "sans-serif"
         ]
+      },
+      "mono": {
+        "$value": [
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace"
+        ]
       }
     },
     "weight": {
@@ -54,6 +76,9 @@
       }
     },
     "size": {
+      "10": {
+        "$value": "10px"
+      },
       "$type": "dimension",
       "12": {
         "$value": "12px"
@@ -194,6 +219,9 @@
   },
   "border-width": {
     "$type": "dimension",
+    "1": {
+      "$value": "1px"
+    },
     "2": {
       "$value": "2px"
     }

@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { expectNoAxeViolations } from "./accessibility.ts";
+import { fileURLToPath } from "node:url";
+import { zipDirectory } from "./archive.ts";
 import { useFakeParser } from "./fake-parser.ts";
 
 const PDF = {
@@ -14,6 +16,10 @@ const NOT_PDF = {
   buffer: Buffer.from("Not really a PDF"),
 };
 
+const ARCHIVE = zipDirectory(
+  fileURLToPath(new URL("../fixtures/article/", import.meta.url)),
+);
+
 const START = new Date("2026-01-01T09:00:00Z").getTime();
 
 async function openDemo(page: Page) {
@@ -22,6 +28,15 @@ async function openDemo(page: Page) {
   await page.goto("/demo/");
   // Time only moves when the test moves it
   await page.clock.pauseAt(START + 1000);
+  return parser;
+}
+
+async function showResult(page: Page) {
+  const parser = await openDemo(page);
+  await fileInput(page).setInputFiles(PDF);
+  await parser.finishUpload();
+  await parser.respond(200, ARCHIVE);
+  await expect(page.locator("[data-demo-result]")).toBeVisible();
   return parser;
 }
 
@@ -57,17 +72,14 @@ test.describe("demo states", () => {
     await expectState(page, "converting");
   });
 
-  test("done", async ({ page }) => {
-    const parser = await openDemo(page);
-    await fileInput(page).setInputFiles(PDF);
-    await parser.finishUpload();
-    await parser.respond(200);
-    await expect(status(page)).toContainText("Done.");
-    await expect(
-      page.getByRole("button", { name: "Try another file" }),
-    ).toBeFocused();
-    await expectState(page, "done");
-  });
+  for (const view of ["HTML", "Tags", "JATS"]) {
+    test(`done, showing ${view}`, async ({ page }) => {
+      await showResult(page);
+      await page.getByRole("tab", { name: view }).click();
+      await expect(page.getByRole("tabpanel")).toBeVisible();
+      await expectState(page, `done-${view.toLowerCase()}`);
+    });
+  }
 
   test("error: not a PDF", async ({ page }) => {
     await openDemo(page);
@@ -137,7 +149,8 @@ test.describe("demo behaviour", () => {
     // The ticking seconds stay out of the live region
     await page.clock.runFor(5000);
     await expect(announcer).toHaveText("Converting");
-    await parser.respond(200);
+    await parser.respond(200, ARCHIVE);
+    await expect(page.locator("[data-demo-result]")).toBeVisible();
     await page.clock.runFor(200);
     await expect(announcer).toHaveText(
       "Done. Your extracted version is below.",
@@ -159,6 +172,63 @@ test.describe("demo behaviour", () => {
       await expect(page.getByRole("alert")).toContainText(message);
     });
   }
+
+  test("shows the result and moves focus to Try another file", async ({
+    page,
+  }) => {
+    await showResult(page);
+    await expect(status(page)).toContainText("Done.");
+    await expect(
+      page.getByRole("button", { name: "Try another file" }),
+    ).toBeFocused();
+    await expect(page.getByRole("heading", { level: 1 }).last()).toHaveText(
+      /A small article/,
+    );
+    await expect(page.locator(".jats-graphic-image")).toHaveAttribute(
+      "src",
+      /^blob:/,
+    );
+  });
+
+  test("offers the archive for download, named after the file", async ({
+    page,
+  }) => {
+    await showResult(page);
+    const download = page.getByRole("link", { name: /^Download/ });
+    await expect(download).toHaveAttribute("download", "manuscript.jats.zip");
+    await expect(download).toHaveAttribute("href", /^blob:/);
+  });
+
+  test("tabs follow the arrow keys", async ({ page }) => {
+    await showResult(page);
+    await page.getByRole("tab", { name: "HTML" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("tab", { name: "Tags" })).toBeFocused();
+    await expect(page.getByRole("tab", { selected: true })).toHaveText("Tags");
+    await page.keyboard.press("End");
+    await expect(page.getByRole("tab", { selected: true })).toHaveText("JATS");
+    await expect(page.getByRole("tabpanel")).toContainText("<article-title");
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("tab", { selected: true })).toHaveText("HTML");
+  });
+
+  test("try another file clears the result", async ({ page }) => {
+    await showResult(page);
+    await page.getByRole("button", { name: "Try another file" }).click();
+    await expect(page.locator("[data-demo-result]")).toBeHidden();
+    await expect(page.locator(".jats-article")).toHaveCount(0);
+    await expect(fileInput(page)).toBeFocused();
+  });
+
+  test("explains a result it cannot read", async ({ page }) => {
+    const parser = await openDemo(page);
+    await fileInput(page).setInputFiles(PDF);
+    await parser.respond(200, Buffer.from("not an archive"));
+    await page.clock.runFor(200);
+    await expect(page.getByRole("alert")).toContainText(
+      "An unknown error occurred.",
+    );
+  });
 
   test("explains a failed request", async ({ page }) => {
     const parser = await openDemo(page);

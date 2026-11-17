@@ -7,7 +7,10 @@ import {
   formatSeconds,
   type DemoErrorKind,
 } from "./messages";
+import { required } from "./dom";
 import { looksLikePdf } from "./pdf";
+import { readResult } from "./result";
+import { setUpResultView } from "./result-view";
 
 type State =
   | { name: "choose" }
@@ -15,12 +18,8 @@ type State =
   | { name: "error"; kind: DemoErrorKind }
   | { name: "done" };
 
-function required<T extends Element>(root: Element, selector: string): T {
-  const element = root.querySelector<T>(selector);
-  if (!element) {
-    throw new Error(`The demo is missing ${selector}`);
-  }
-  return element;
+function archiveFilename(file: File): string {
+  return `${file.name.replace(/\.pdf$/i, "")}.jats.zip`;
 }
 
 export function setUpDemo(root: HTMLElement): void {
@@ -36,6 +35,9 @@ export function setUpDemo(root: HTMLElement): void {
   );
   const announcer = required<HTMLElement>(root, "[data-demo-announce]");
   const alertRegion = required<HTMLElement>(root, "[data-demo-alert]");
+  const resultView = setUpResultView(
+    required<HTMLElement>(root, "[data-demo-result]"),
+  );
 
   let state: State = { name: "choose" };
   let request: AbortController | null = null;
@@ -67,6 +69,9 @@ export function setUpDemo(root: HTMLElement): void {
     status.classList.toggle("demo-status--error", state.name === "error");
     if (state.name !== "error") {
       alertRegion.textContent = "";
+    }
+    if (state.name !== "done") {
+      resultView.clear();
     }
 
     if (state.name === "choose") {
@@ -115,13 +120,19 @@ export function setUpDemo(root: HTMLElement): void {
     request = thisRequest;
     setState({ name: "uploading", startedAt });
     try {
-      await convert({
+      const archive = await convert({
         url: convertUrl,
         file,
         signal: thisRequest.signal,
         onUploaded: () => setState({ name: "converting", startedAt }),
       });
+      const result = await readResult(archive);
+      if (thisRequest.signal.aborted) {
+        result.release();
+        return;
+      }
       setState({ name: "done" });
+      resultView.show(result, archive, archiveFilename(file));
     } catch (error) {
       if (thisRequest.signal.aborted) {
         return;
