@@ -1,0 +1,142 @@
+---
+// The precomputed examples are wired up with the real parser (step 7).
+const EXAMPLES = [
+  { key: "10.1101_2023.03.02.530774", label: "Neuroscience preprint" },
+  { key: "10.1101_2020.10.13.334532", label: "Microbiology preprint" },
+  { key: "10.1590_scielopreprints.375", label: "Spanish-language preprint" },
+];
+---
+
+<section class="demo-upload" aria-label="Convert a file">
+  <div class="demo-upload__cards">
+    <div class="demo-card demo-card--upload">
+      <p id="upload-hint">Choose a PDF file</p>
+      <div>
+        <input
+          class="file-input visually-hidden"
+          type="file"
+          id="manuscript-file"
+          name="manuscript"
+          accept=".pdf,application/pdf"
+          aria-describedby="upload-hint demo-disclaimer"
+        />
+        <label class="button button--primary" for="manuscript-file">
+          Choose a file
+        </label>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <p id="examples-label">Or try an example file:</p>
+      <ul class="demo-card__examples" aria-labelledby="examples-label">
+        {EXAMPLES.map((example) => (
+          <li>
+            <button
+              class="link-button"
+              type="button"
+              data-example={example.key}
+              data-todo="Load the precomputed example"
+            >
+              {example.label}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <p class="demo-upload__disclaimer text-xs" id="demo-disclaimer">
+    Daily usage limits apply. Uploaded files are not stored or used by
+    ScienceBeam in any way. By uploading a file you agree to our{" "}
+    <a href="#" data-todo="Terms of use page">
+      terms of use
+    </a>
+    .
+  </p>
+</section>
+
+<style>
+  .demo-upload {
+    --demo-card-width: 446px;
+    --demo-card-min-height: 298px;
+    --demo-card-gap: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-stack-md);
+    padding-inline: var(--layout-gutter);
+  }
+
+  .demo-upload__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, var(--demo-card-width)));
+    justify-content: center;
+    gap: var(--demo-card-gap);
+    width: 100%;
+  }
+
+  .demo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--demo-card-min-height);
+    padding: var(--space-stack-xl) var(--space-stack-md);
+    border-radius: var(--radius-card);
+    background: var(--color-surface-subtle);
+    text-align: center;
+  }
+
+  .demo-card--upload {
+    gap: var(--space-stack-lg);
+  }
+
+  .demo-card__examples {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-block-start: var(--type-body-lg-line-height);
+    padding: 0;
+    list-style: none;
+  }
+
+  .demo-upload__disclaimer {
+    max-width: var(--layout-content);
+    text-align: center;
+  }
+
+  /* The input is visually hidden; its label is the visible button */
+  .file-input:focus-visible + .button {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+  }
+
+  .link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--type-weight-semibold);
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+    cursor: pointer;
+  }
+
+  .link-button:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .demo-upload__cards {
+      grid-template-columns: minmax(0, var(--demo-card-width));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .demo-upload {
+      --demo-card-min-height: 220px;
+    }
+  }
+</style>

@@ -7,10 +7,11 @@ interface Props {
 }
 
 const { class: className } = Astro.props;
-const path = Astro.url.pathname;
+// The dev server serves pages with and without the trailing slash
+const path = Astro.url.pathname.replace(/\/?$/, "/");
 
 const NAV_ITEMS = [
-  { label: "Demo", href: "#", todo: "Demo page not built yet" },
+  { label: "Demo", href: "/demo/" },
   { label: "About", href: "#", todo: "About page not designed yet" },
   { label: "Contact", href: "#", todo: "Contact page not designed yet" },
 ];

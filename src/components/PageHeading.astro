@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<div class="page-heading">
+  <h1>{title}</h1>
+  {subtitle && <p class="text-body-lg">{subtitle}</p>}
+</div>
+
+<style>
+  .page-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-stack-md);
+    max-width: calc(var(--layout-content-wide) + (2 * var(--layout-gutter)));
+    margin-inline: auto;
+    padding-inline: var(--layout-gutter);
+    text-align: center;
+  }
+</style>

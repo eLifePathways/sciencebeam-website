@@ -8,9 +8,16 @@ interface Props {
   description?: string;
   /** The page opens with a hero that continues the header's panel. */
   heroFollows?: boolean;
+  /** Tighter spacing between the sections of an inner page. */
+  compact?: boolean;
 }
 
-const { title, description, heroFollows = false } = Astro.props;
+const {
+  title,
+  description,
+  heroFollows = false,
+  compact = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -29,7 +36,7 @@ const { title, description, heroFollows = false } = Astro.props;
       <SiteHeader
         class:list={["panel panel--subtle", { "panel--join-end": heroFollows }]}
       />
-      <main id="main">
+      <main id="main" class:list={{ "main--compact": compact }}>
         <slot />
       </main>
       <SiteFooter />

@@ -1,7 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = [{ path: "/", name: "home" }];
+const PAGES = [
+  { path: "/", name: "home" },
+  { path: "/demo/", name: "demo" },
+];
 
 // WCAG 2.2 AA, which includes the A and AA rules of the earlier versions.
 const WCAG_TAGS = [

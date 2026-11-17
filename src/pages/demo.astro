@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import DemoUpload from "../components/demo/DemoUpload.astro";
+---
+
+<BaseLayout
+  title="Try the ScienceBeam demo"
+  description="Convert a PDF manuscript to JATS XML with ScienceBeam."
+  compact
+>
+  <PageHeading
+    title="Try the ScienceBeam demo"
+    subtitle="Upload or use an example file to see or download the extracted JATS XML."
+  />
+  <DemoUpload />
+</BaseLayout>
