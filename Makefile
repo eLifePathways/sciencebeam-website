@@ -1,6 +1,7 @@
-.PHONY: dev build preview clean tokens tokens-check examples lint lint-fix prettier prettier-check check vrt-reference vrt-test vrt-report vrt-test-no-report
+.PHONY: dev build preview clean tokens tokens-check examples lint lint-fix prettier prettier-check check vrt-reference vrt-test vrt-report vrt-test-no-report image image-run
 
 VRT_IMAGE := sciencebeam-website-vrt
+SITE_IMAGE := sciencebeam-website
 
 # Where `make examples` finds the example PDFs and the parser to send them to.
 # The PDFs are not part of the site; only what the parser made of them is.
@@ -46,6 +47,13 @@ prettier-check: node_modules
 	pnpm prettier --check src/. scripts/ visual-regression/
 
 check: prettier lint
+
+# The built site in a small static file server, as the cluster runs it.
+image:
+	docker build -t $(SITE_IMAGE) .
+
+image-run: image
+	docker run --rm -p 8000:8080 $(SITE_IMAGE)
 
 node_modules: package.json pnpm-lock.yaml
 	pnpm install --frozen-lockfile

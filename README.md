@@ -50,6 +50,14 @@ GitHub Actions runs these on every pull request and push to `main`
 screenshots or axe fail, the report and the differing screenshots are kept as
 the run's `visual-regression` artifact.
 
+## Image
+
+`make image` builds the site into an nginx image (`nginx/default.conf`), as
+the cluster runs it, and `make image-run` serves it on <http://localhost:8000/>.
+The site calls the parser at `/api` on its own host unless the build is given
+`--build-arg PUBLIC_PARSER_URL=...`. CI pushes it to
+`ghcr.io/elifepathways/sciencebeam-website_unstable` on pushes to `main`.
+
 ## Design tokens
 
 The colours, type and spacing are [DTCG](https://www.designtokens.org/) design
