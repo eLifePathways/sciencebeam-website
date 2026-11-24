@@ -5,7 +5,7 @@ same way:
 
 - source: `sciencebeam_parser/service/static/` in
   [sciencebeam-parser](https://github.com/elifesciences/sciencebeam-parser)
-- commit: `8a61fc6`
+- commit: `f0e48f4`
 - files: `xml-nodes.js`, `jats-to-html.js`, `article-view.js`,
   `read-zip.js`, `svg-view-box.js`
 

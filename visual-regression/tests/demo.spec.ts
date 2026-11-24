@@ -304,6 +304,23 @@ test.describe("demo behaviour", () => {
     );
   });
 
+  test("reads the parser's JATS 1.4 layout", async ({ page }) => {
+    await showResult(page);
+    const article = page.locator(".jats-article");
+    await expect(article).toHaveAttribute("lang", "en");
+    await expect(page.locator(".jats-affiliations > li")).toHaveText(
+      [
+        "1 Example University, Cambridge, United Kingdom",
+        "2 Example Institute, Germany",
+      ],
+      { useInnerText: true },
+    );
+    await expect(article.locator("em")).toHaveText("Drosophila");
+    await expect(
+      page.getByRole("link", { name: "10.1234/example.1" }),
+    ).toHaveAttribute("href", "https://doi.org/10.1234/example.1");
+  });
+
   test("keeps buttons and the selected tab visible in forced colours", async ({
     page,
   }) => {

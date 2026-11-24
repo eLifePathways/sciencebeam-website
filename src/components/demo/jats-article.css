@@ -42,6 +42,22 @@
   font-size: var(--type-xs-size);
 }
 
+.jats-affiliations.jats-printed-labels,
+.jats-references.jats-printed-labels {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.jats-generated-label {
+  color: var(--color-text-muted);
+  font-weight: var(--type-weight-regular);
+}
+
+.jats-article-language {
+  color: var(--color-text-muted);
+  font-size: var(--type-xs-size);
+}
+
 .jats-abstract {
   margin-block-end: var(--space-stack-xs);
 }
