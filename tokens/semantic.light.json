@@ -1,24 +1,32 @@
 {
-  "$description": "ScienceBeam semantic tokens, light theme. Named by role, not by colour, so a future semantic.dark.json can use the same keys. Components reference only these. Responsive overrides live in $extensions.sciencebeam.responsive (lg = max-width 1200px, sm = max-width 600px).",
+  "$description": "ScienceBeam semantic tokens, light theme. Named by role, not by colour, so semantic.dark.json can override the same keys. Components reference only these. Responsive overrides live in $extensions.sciencebeam.responsive (lg = max-width 1200px, sm = max-width 600px).",
   "color": {
     "$type": "color",
     "surface": {
       "page": {
-        "$value": "{color.white}",
+        "$value": "{color.green.25}",
         "$description": "Page background"
       },
       "subtle": {
-        "$value": "{color.grey.50}",
-        "$description": "Hero panel, header bar, demo cards"
+        "$value": "{color.green.100}",
+        "$description": "Hero panel and header bar (panels paint with fill.panel-subtle)"
+      },
+      "card": {
+        "$value": "{color.green.100}",
+        "$description": "Demo cards. Solid in both themes."
+      },
+      "figure": {
+        "$value": "{color.green.25}",
+        "$description": "Behind the figures in the demo's result, which may be transparent. Stays light in dark mode."
       },
       "inverse": {
-        "$value": "{color.grey.900}",
-        "$description": "Footer panel. Light in dark mode."
+        "$value": "{color.green.900}",
+        "$description": "Footer panel, high-contrast against the page (panels paint with fill.panel-inverse)"
       }
     },
     "text": {
       "default": {
-        "$value": "{color.grey.900}",
+        "$value": "{color.green.950}",
         "$description": "All body and heading text"
       },
       "on-inverse": {
@@ -37,7 +45,7 @@
     "action": {
       "primary": {
         "bg": {
-          "$value": "{color.grey.900}"
+          "$value": "{color.green.900}"
         },
         "text": {
           "$value": "{color.white}"
@@ -45,10 +53,10 @@
       },
       "secondary": {
         "bg": {
-          "$value": "{color.grey.200}"
+          "$value": "{color.green.alpha-6}"
         },
         "text": {
-          "$value": "{color.grey.900}"
+          "$value": "{color.green.950}"
         }
       },
       "on-error": {
@@ -56,14 +64,14 @@
           "$value": "{color.red.100}"
         },
         "text": {
-          "$value": "{color.grey.900}"
+          "$value": "{color.green.950}"
         },
         "$description": "The button inside an error message"
       }
     },
     "border": {
       "active": {
-        "$value": "{color.grey.900}",
+        "$value": "{color.green.950}",
         "$description": "Current page underline in the nav"
       },
       "subtle": {
@@ -73,7 +81,7 @@
     },
     "focus": {
       "ring": {
-        "$value": "{color.grey.900}",
+        "$value": "{color.green.950}",
         "$description": "Keyboard focus outline"
       }
     },
@@ -103,6 +111,19 @@
         "$value": "{color.indigo.50}"
       },
       "$description": "The element labels and labelled values in the demo's Tags view"
+    }
+  },
+  "fill": {
+    "$description": "Backgrounds of the rounded panels: a colour in light mode, a gradient in dark mode.",
+    "panel-subtle": {
+      "$value": "{color.surface.subtle}"
+    },
+    "panel-inverse": {
+      "$value": "{color.surface.inverse}"
+    },
+    "panel-bar": {
+      "$value": "{color.surface.subtle}",
+      "$description": "The header bar. Always solid: it is too short for the gradient, and in dark mode its colour is the gradient's top, so the home page's hero continues it."
     }
   },
   "font": {
@@ -227,6 +248,25 @@
         "$extensions": {
           "sciencebeam.responsive": {
             "sm": "{font.line-height.26}"
+          }
+        }
+      }
+    },
+    "article": {
+      "$description": "Long-form copy (About, Legal information). Regular.",
+      "size": {
+        "$value": "{font.size.18}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "sm": "{font.size.16}"
+          }
+        }
+      },
+      "line-height": {
+        "$value": "{font.line-height.30}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "sm": "{font.line-height.28}"
           }
         }
       }
@@ -356,6 +396,10 @@
     "measure-intro": {
       "$value": "{size.609}",
       "$description": "Intro statement"
+    },
+    "measure-article": {
+      "$value": "{size.767}",
+      "$description": "Long-form text column"
     },
     "section-gap": {
       "$value": "{space.14}",

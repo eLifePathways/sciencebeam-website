@@ -1,6 +1,7 @@
 ---
 import Logo from "../assets/logo/sciencebeam-logo.svg";
 import LogoMark from "../assets/logo/sciencebeam-mark.svg";
+import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
   class?: string;
@@ -12,8 +13,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
 
 const NAV_ITEMS = [
   { label: "Demo", href: "/demo/" },
-  { label: "About", href: "#", todo: "About page not designed yet" },
-  { label: "Contact", href: "#", todo: "Contact page not designed yet" },
+  { label: "About", href: "/about/" },
 ];
 ---
 
@@ -26,22 +26,24 @@ const NAV_ITEMS = [
       focusable="false"
     />
   </a>
-  <nav class="site-nav" aria-label="Main">
-    <ul class="site-nav__list">
-      {NAV_ITEMS.map((item) => (
-        <li>
-          <a
-            class="site-nav__link"
-            href={item.href}
-            aria-current={item.href === path ? "page" : undefined}
-            data-todo={item.todo}
-          >
-            {item.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+  <div class="site-header__actions">
+    <nav class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a
+              class="site-nav__link"
+              href={item.href}
+              aria-current={item.href === path ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ThemeToggle />
+  </div>
 </header>
 
 <style>
@@ -55,6 +57,7 @@ const NAV_ITEMS = [
     gap: var(--space-stack-md);
     min-height: var(--site-header-height);
     padding-inline: var(--space-stack-lg);
+    background: var(--fill-panel-bar);
   }
 
   .site-header__logo {
@@ -72,6 +75,12 @@ const NAV_ITEMS = [
     display: none;
     width: var(--site-header-mark-width);
     height: auto;
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-stack-sm);
   }
 
   .site-nav__list {

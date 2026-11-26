@@ -27,18 +27,9 @@ const year = new Date().getFullYear();
   </div>
   <div class="site-footer__meta text-sm">
     <p>&copy;{year} eLife Sciences Publications Ltd.</p>
-    <ul class="site-footer__links">
-      <li>
-        <a href="#" data-todo="Privacy page">
-          Privacy
-        </a>
-      </li>
-      <li>
-        <a href="#" data-todo="Terms of use page">
-          Terms of use
-        </a>
-      </li>
-    </ul>
+    <a class="site-footer__legal-link" href="/legal/">
+      Legal information
+    </a>
   </div>
 </footer>
 
@@ -91,23 +82,11 @@ const year = new Date().getFullYear();
     color: var(--color-text-on-inverse-muted);
   }
 
-  .site-footer__links {
-    display: flex;
-    gap: var(--space-stack-xs);
-    padding: 0;
-    list-style: none;
-  }
-
-  .site-footer__links li + li::before {
-    content: "|";
-    margin-inline-end: var(--space-stack-xs);
-  }
-
-  .site-footer__links a {
+  .site-footer__legal-link {
     text-decoration: none;
   }
 
-  .site-footer__links a:hover {
+  .site-footer__legal-link:hover {
     text-decoration: underline;
   }
 

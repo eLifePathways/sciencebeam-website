@@ -74,3 +74,22 @@
   justify-content: center;
   gap: var(--space-stack-sm);
 }
+
+/* Content for one theme only, such as a logo drawn for a dark background.
+   They only hide, so what shows keeps its own display. */
+:root[data-theme="light"] .theme-dark-only,
+:root[data-theme="dark"] .theme-light-only {
+  display: none !important;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .theme-dark-only {
+    display: none !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-light-only {
+    display: none !important;
+  }
+}

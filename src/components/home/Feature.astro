@@ -4,10 +4,9 @@ interface Props {
   heading: string;
   ctaLabel: string;
   ctaHref: string;
-  ctaTodo?: string;
 }
 
-const { id, heading, ctaLabel, ctaHref, ctaTodo } = Astro.props;
+const { id, heading, ctaLabel, ctaHref } = Astro.props;
 ---
 
 <section class="feature" aria-labelledby={id}>
@@ -17,7 +16,7 @@ const { id, heading, ctaLabel, ctaHref, ctaTodo } = Astro.props;
       <slot />
     </div>
   </div>
-  <a class="button button--primary" href={ctaHref} data-todo={ctaTodo}>
+  <a class="button button--primary" href={ctaHref}>
     {ctaLabel}
   </a>
 </section>

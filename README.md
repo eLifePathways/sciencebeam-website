@@ -41,7 +41,9 @@ should change.
   Docker: a full-page screenshot of each page at 320, 480, 640, 800 and 1280
   pixels wide, compared with the baselines in `visual-regression/snapshots/`,
   and an [axe](https://github.com/dequelabs/axe-core) check against WCAG 2.2
-  AA. `make vrt-reference` updates the baselines after an intended change, and
+  AA. The axe checks run again in dark mode at 1280, with screenshots only of
+  the pages and states listed in `visual-regression/tests/screenshots.ts`,
+  where dark mode's own colours show. `make vrt-reference` updates the baselines after an intended change, and
   `make vrt-report` reopens the last report.
 
 GitHub Actions runs these on every pull request and push to `main`

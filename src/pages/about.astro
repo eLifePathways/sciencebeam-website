@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import Article from "../components/Article.astro";
+import { Content } from "../content/about.md";
+---
+
+<BaseLayout
+  title="About — ScienceBeam"
+  description="What ScienceBeam is, how it works, who it is built with, and how to run it yourself."
+  compact
+>
+  <PageHeading title="About ScienceBeam" />
+  <Article>
+    <Content />
+  </Article>
+</BaseLayout>

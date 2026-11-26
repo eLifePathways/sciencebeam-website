@@ -1,0 +1,128 @@
+{
+  "$description": "ScienceBeam semantic tokens, dark theme. Only colours change, and every key is also in semantic.light.json.",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "page": {
+        "$value": "{color.green.950}"
+      },
+      "subtle": {
+        "$value": "{color.green.800}"
+      },
+      "card": {
+        "$value": "{color.green.800}"
+      },
+      "figure": {
+        "$value": "{color.white}"
+      },
+      "inverse": {
+        "$value": "{color.green.800}",
+        "$description": "The footer is not inverted in dark mode: it matches the hero"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{color.white}"
+      },
+      "on-inverse": {
+        "$value": "{color.white}"
+      },
+      "on-inverse-muted": {
+        "$value": "{color.grey.400}"
+      },
+      "muted": {
+        "$value": "{color.grey.400}"
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{color.green.400}"
+        },
+        "text": {
+          "$value": "{color.green.990}"
+        }
+      },
+      "secondary": {
+        "bg": {
+          "$value": "{color.green.700}"
+        },
+        "text": {
+          "$value": "{color.white}"
+        }
+      },
+      "on-error": {
+        "bg": {
+          "$value": "{color.red.800}"
+        },
+        "text": {
+          "$value": "{color.white}"
+        }
+      }
+    },
+    "border": {
+      "active": {
+        "$value": "{color.white}"
+      },
+      "subtle": {
+        "$value": "{color.green.700}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.green.400}"
+      }
+    },
+    "status": {
+      "error": {
+        "surface": {
+          "$value": "{color.red.950}"
+        },
+        "border": {
+          "$value": "{color.red.300}"
+        },
+        "text": {
+          "$value": "{color.red.300}"
+        }
+      }
+    },
+    "tag": {
+      "text": {
+        "$value": "{color.indigo.200}"
+      },
+      "bg": {
+        "$value": "{color.indigo.900}"
+      },
+      "value-bg": {
+        "$value": "{color.indigo.950}"
+      }
+    }
+  },
+  "fill": {
+    "$type": "gradient",
+    "panel-subtle": {
+      "$value": [
+        {
+          "color": "{color.green.800}",
+          "position": 0
+        },
+        {
+          "color": "{color.green.900}",
+          "position": 1
+        }
+      ]
+    },
+    "panel-inverse": {
+      "$value": [
+        {
+          "color": "{color.green.800}",
+          "position": 0
+        },
+        {
+          "color": "{color.green.900}",
+          "position": 1
+        }
+      ]
+    }
+  }
+}
