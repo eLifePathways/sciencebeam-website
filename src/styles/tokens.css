@@ -78,6 +78,7 @@
   --size-320: 320px;
   --size-609: 609px;
   --size-721: 721px;
+  --size-767: 767px;
   --size-787: 787px;
   --size-964: 964px;
   --size-1024: 1024px;
@@ -129,6 +130,8 @@
   --type-subtitle-line-height: var(--font-line-height-26);
   --type-body-lg-size: var(--font-size-18);
   --type-body-lg-line-height: var(--font-line-height-28);
+  --type-article-size: var(--font-size-18);
+  --type-article-line-height: var(--font-line-height-30);
   --type-body-size: var(--font-size-16);
   --type-body-line-height: var(--font-line-height-26);
   --type-ui-size: var(--font-size-16);
@@ -153,6 +156,7 @@
   --layout-measure-hero: var(--size-787);
   --layout-measure-credits: var(--size-721);
   --layout-measure-intro: var(--size-609);
+  --layout-measure-article: var(--size-767);
   --layout-section-gap: var(--space-14);
   --layout-column-gap: var(--space-11);
   --space-stack-xs: var(--space-2);
@@ -192,6 +196,8 @@
     --type-subtitle-size: var(--font-size-18);
     --type-body-lg-size: var(--font-size-16);
     --type-body-lg-line-height: var(--font-line-height-26);
+    --type-article-size: var(--font-size-16);
+    --type-article-line-height: var(--font-line-height-28);
     --radius-panel: var(--radius-md);
     --layout-panel-inset: var(--space-3);
     --layout-gutter: var(--space-4);

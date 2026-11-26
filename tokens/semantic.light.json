@@ -235,6 +235,25 @@
         }
       }
     },
+    "article": {
+      "$description": "Long-form copy (Legal information). Regular.",
+      "size": {
+        "$value": "{font.size.18}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "sm": "{font.size.16}"
+          }
+        }
+      },
+      "line-height": {
+        "$value": "{font.line-height.30}",
+        "$extensions": {
+          "sciencebeam.responsive": {
+            "sm": "{font.line-height.28}"
+          }
+        }
+      }
+    },
     "body": {
       "$description": "Footer copy, hero credits. Regular.",
       "size": {
@@ -360,6 +379,10 @@
     "measure-intro": {
       "$value": "{size.609}",
       "$description": "Intro statement"
+    },
+    "measure-article": {
+      "$value": "{size.767}",
+      "$description": "Long-form text column"
     },
     "section-gap": {
       "$value": "{space.14}",

@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import Article from "../components/Article.astro";
+import { Content } from "../content/legal.md";
+---
+
+<BaseLayout
+  title="Legal information — ScienceBeam"
+  description="Terms, privacy and licence information for ScienceBeam and the ScienceBeam demo."
+  compact
+>
+  <PageHeading title="Legal information" />
+  <Article>
+    <Content />
+  </Article>
+</BaseLayout>

@@ -1,0 +1,51 @@
+<div class="article">
+  <slot />
+</div>
+
+<style>
+  .article {
+    width: 100%;
+    max-width: calc(var(--layout-measure-article) + (2 * var(--layout-gutter)));
+    margin-inline: auto;
+    padding-inline: var(--layout-gutter);
+    font-size: var(--type-article-size);
+    line-height: var(--type-article-line-height);
+  }
+
+  .article > :global(* + *) {
+    margin-block-start: var(--space-stack-md);
+  }
+
+  .article > :global(h2:not(:first-child)) {
+    margin-block-start: var(--space-stack-2xl);
+  }
+
+  .article :global(h2) {
+    scroll-margin-block-start: var(--space-stack-lg);
+  }
+
+  /* A heading that leads straight into its paragraph */
+  .article :global(h3) {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .article > :global(:is(h3, p:has(+ ul)) + *) {
+    margin-block-start: 0;
+  }
+
+  .article :global(a) {
+    font-weight: var(--type-weight-semibold);
+  }
+
+  .article :global(ul) {
+    padding-inline-start: var(--space-stack-md);
+    list-style: disc;
+  }
+
+  @media (max-width: 600px) {
+    .article > :global(h2:not(:first-child)) {
+      margin-block-start: var(--space-stack-xl);
+    }
+  }
+</style>
