@@ -22,10 +22,16 @@
   --color-green-alpha-6: rgba(1, 92, 0, 0.06);
   --color-red-50: #FCF7F9;
   --color-red-100: #F7DFE9;
+  --color-red-300: #F2A7A7;
+  --color-red-800: #5C2A2D;
   --color-red-900: #8B0000;
+  --color-red-950: #3B1A1C;
   --color-indigo-50: #EEF2FF;
   --color-indigo-100: #E0E7FF;
+  --color-indigo-200: #C7D2FE;
   --color-indigo-800: #3730A3;
+  --color-indigo-900: #312E81;
+  --color-indigo-950: #1E1B4B;
   --font-family-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-family-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-weight-regular: 400;
@@ -91,9 +97,11 @@
 
 /* Semantic — light (default) */
 :root {
+  color-scheme: light;
   --color-surface-page: var(--color-green-25);
   --color-surface-subtle: var(--color-green-100);
   --color-surface-card: var(--color-green-100);
+  --color-surface-figure: var(--color-green-25);
   --color-surface-inverse: var(--color-green-900);
   --color-text-default: var(--color-green-950);
   --color-text-on-inverse: var(--color-white);
@@ -114,6 +122,9 @@
   --color-tag-text: var(--color-indigo-800);
   --color-tag-bg: var(--color-indigo-100);
   --color-tag-value-bg: var(--color-indigo-50);
+  --fill-panel-subtle: var(--color-surface-subtle);
+  --fill-panel-inverse: var(--color-surface-inverse);
+  --fill-panel-bar: var(--color-surface-subtle);
   --font-family-base: var(--font-family-sans);
   --font-family-code: var(--font-family-mono);
   --type-weight-regular: var(--font-weight-regular);
@@ -204,4 +215,68 @@
     --layout-section-gap: var(--space-10);
     --layout-column-gap: var(--space-8);
   }
+}
+
+/* Semantic — dark, from the system setting unless the visitor chose light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-surface-page: var(--color-green-950);
+    --color-surface-subtle: var(--color-green-800);
+    --color-surface-card: var(--color-green-800);
+    --color-surface-figure: var(--color-white);
+    --color-surface-inverse: var(--color-green-800);
+    --color-text-default: var(--color-white);
+    --color-text-on-inverse: var(--color-white);
+    --color-text-on-inverse-muted: var(--color-grey-400);
+    --color-text-muted: var(--color-grey-400);
+    --color-action-primary-bg: var(--color-green-400);
+    --color-action-primary-text: var(--color-green-990);
+    --color-action-secondary-bg: var(--color-green-700);
+    --color-action-secondary-text: var(--color-white);
+    --color-action-on-error-bg: var(--color-red-800);
+    --color-action-on-error-text: var(--color-white);
+    --color-border-active: var(--color-white);
+    --color-border-subtle: var(--color-green-700);
+    --color-focus-ring: var(--color-green-400);
+    --color-status-error-surface: var(--color-red-950);
+    --color-status-error-border: var(--color-red-300);
+    --color-status-error-text: var(--color-red-300);
+    --color-tag-text: var(--color-indigo-200);
+    --color-tag-bg: var(--color-indigo-900);
+    --color-tag-value-bg: var(--color-indigo-950);
+    --fill-panel-subtle: linear-gradient(180deg, var(--color-green-800) 0%, var(--color-green-900) 100%);
+    --fill-panel-inverse: linear-gradient(180deg, var(--color-green-800) 0%, var(--color-green-900) 100%);
+  }
+}
+
+/* Semantic — dark, chosen by the visitor */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface-page: var(--color-green-950);
+  --color-surface-subtle: var(--color-green-800);
+  --color-surface-card: var(--color-green-800);
+  --color-surface-figure: var(--color-white);
+  --color-surface-inverse: var(--color-green-800);
+  --color-text-default: var(--color-white);
+  --color-text-on-inverse: var(--color-white);
+  --color-text-on-inverse-muted: var(--color-grey-400);
+  --color-text-muted: var(--color-grey-400);
+  --color-action-primary-bg: var(--color-green-400);
+  --color-action-primary-text: var(--color-green-990);
+  --color-action-secondary-bg: var(--color-green-700);
+  --color-action-secondary-text: var(--color-white);
+  --color-action-on-error-bg: var(--color-red-800);
+  --color-action-on-error-text: var(--color-white);
+  --color-border-active: var(--color-white);
+  --color-border-subtle: var(--color-green-700);
+  --color-focus-ring: var(--color-green-400);
+  --color-status-error-surface: var(--color-red-950);
+  --color-status-error-border: var(--color-red-300);
+  --color-status-error-text: var(--color-red-300);
+  --color-tag-text: var(--color-indigo-200);
+  --color-tag-bg: var(--color-indigo-900);
+  --color-tag-value-bg: var(--color-indigo-950);
+  --fill-panel-subtle: linear-gradient(180deg, var(--color-green-800) 0%, var(--color-green-900) 100%);
+  --fill-panel-inverse: linear-gradient(180deg, var(--color-green-800) 0%, var(--color-green-900) 100%);
 }

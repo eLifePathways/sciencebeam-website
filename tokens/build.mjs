@@ -7,7 +7,12 @@
  *   the semantic layer.
  * - $extensions["sciencebeam.responsive"] { lg, sm } become overrides at
  *   max-width 1200px and 600px.
- * - semantic.dark.json, if present, becomes [data-theme="dark"] { ... }.
+ * - semantic.dark.json, if present, overrides the light values twice: under
+ *   prefers-color-scheme: dark unless the visitor chose light, and under
+ *   [data-theme="dark"] when they chose dark. Its keys must all be in the
+ *   light file.
+ * - A gradient token ($value an array of { color, position }) becomes a
+ *   top-to-bottom linear-gradient().
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,6 +48,10 @@ function formatValue(value) {
 
 // A reference like {color.grey.900} becomes var(--color-grey-900)
 function toCss(value, known) {
+  if (Array.isArray(value) && typeof value[0] === 'object') {
+    const stops = value.map((s) => `${toCss(s.color, known)} ${Math.round(s.position * 100)}%`);
+    return `linear-gradient(180deg, ${stops.join(', ')})`;
+  }
   if (typeof value === 'string') {
     const m = value.match(refPattern);
     if (m) {
@@ -75,7 +84,7 @@ for (const t of lightFlat) {
 const known = new Set([...primFlat, ...lightFlat].map((t) => varName(t.path)));
 
 const primLines = primFlat.map((t) => `${varName(t.path)}: ${toCss(t.token.$value, known)};`);
-const semLines = lightFlat.map((t) => `${varName(t.path)}: ${toCss(t.token.$value, known)};`);
+const semLines = ['color-scheme: light;', ...lightFlat.map((t) => `${varName(t.path)}: ${toCss(t.token.$value, known)};`)];
 
 const responsive = { lg: [], sm: [] };
 for (const t of lightFlat) {
@@ -104,10 +113,19 @@ for (const [bp, lines] of Object.entries(responsive)) {
 }
 
 if (dark) {
-  const darkLines = flatten(dark).map((t) => `${varName(t.path)}: ${toCss(t.token.$value, known)};`);
-  css += `\n/* Semantic — dark */\n${block('[data-theme="dark"]', darkLines)}`;
+  const lightNames = new Set(lightFlat.map((t) => varName(t.path)));
+  const darkFlat = flatten(dark);
+  for (const t of darkFlat) {
+    if (!lightNames.has(varName(t.path))) {
+      throw new Error(`Dark token ${t.path.join('.')} has no light value. Add it to semantic.light.json first.`);
+    }
+  }
+  const darkLines = ['color-scheme: dark;', ...darkFlat.map((t) => `${varName(t.path)}: ${toCss(t.token.$value, known)};`)];
+  css += `\n/* Semantic — dark, from the system setting unless the visitor chose light */\n` +
+    `@media (prefers-color-scheme: dark) {\n${block(':root:not([data-theme="light"])', darkLines, '  ')}}\n` +
+    `\n/* Semantic — dark, chosen by the visitor */\n${block(':root[data-theme="dark"]', darkLines)}`;
 }
 
 fs.writeFileSync(outputPath, css);
-console.log(`tokens.css written: ${primLines.length} primitives, ${semLines.length} semantic, ` +
+console.log(`tokens.css written: ${primLines.length} primitives, ${lightFlat.length} semantic, ` +
   `${responsive.lg.length} lg + ${responsive.sm.length} sm overrides${dark ? ', dark theme' : ''}`);

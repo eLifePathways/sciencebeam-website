@@ -1,14 +1,23 @@
 ---
 import pathwaysLogo from "../../assets/logo/elife-pathways-logo.svg";
+import pathwaysLogoWhite from "../../assets/logo/elife-pathways-logo-white.svg";
 ---
 
 <div class="container">
   <section class="partner" aria-label="eLife Pathways">
     <a class="partner__logo" href="https://elifepathways.org">
       <img
+        class="theme-light-only"
         src={pathwaysLogo.src}
         width={pathwaysLogo.width}
         height={pathwaysLogo.height}
+        alt="eLife Pathways"
+      />
+      <img
+        class="theme-dark-only"
+        src={pathwaysLogoWhite.src}
+        width={pathwaysLogoWhite.width}
+        height={pathwaysLogoWhite.height}
         alt="eLife Pathways"
       />
     </a>

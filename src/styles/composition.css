@@ -21,11 +21,11 @@
 }
 
 .panel--subtle {
-  background: var(--color-surface-subtle);
+  background: var(--fill-panel-subtle);
 }
 
 .panel--inverse {
-  background: var(--color-surface-inverse);
+  background: var(--fill-panel-inverse);
   color: var(--color-text-on-inverse);
 }
 

@@ -1,5 +1,5 @@
 {
-  "$description": "ScienceBeam semantic tokens, light theme. Named by role, not by colour, so a future semantic.dark.json can use the same keys. Components reference only these. Responsive overrides live in $extensions.sciencebeam.responsive (lg = max-width 1200px, sm = max-width 600px).",
+  "$description": "ScienceBeam semantic tokens, light theme. Named by role, not by colour, so semantic.dark.json can override the same keys. Components reference only these. Responsive overrides live in $extensions.sciencebeam.responsive (lg = max-width 1200px, sm = max-width 600px).",
   "color": {
     "$type": "color",
     "surface": {
@@ -9,15 +9,19 @@
       },
       "subtle": {
         "$value": "{color.green.100}",
-        "$description": "Hero panel and header bar"
+        "$description": "Hero panel and header bar (panels paint with fill.panel-subtle)"
       },
       "card": {
         "$value": "{color.green.100}",
-        "$description": "Demo cards"
+        "$description": "Demo cards. Solid in both themes."
+      },
+      "figure": {
+        "$value": "{color.green.25}",
+        "$description": "Behind the figures in the demo's result, which may be transparent. Stays light in dark mode."
       },
       "inverse": {
         "$value": "{color.green.900}",
-        "$description": "Footer panel, high-contrast against the page"
+        "$description": "Footer panel, high-contrast against the page (panels paint with fill.panel-inverse)"
       }
     },
     "text": {
@@ -107,6 +111,19 @@
         "$value": "{color.indigo.50}"
       },
       "$description": "The element labels and labelled values in the demo's Tags view"
+    }
+  },
+  "fill": {
+    "$description": "Backgrounds of the rounded panels: a colour in light mode, a gradient in dark mode.",
+    "panel-subtle": {
+      "$value": "{color.surface.subtle}"
+    },
+    "panel-inverse": {
+      "$value": "{color.surface.inverse}"
+    },
+    "panel-bar": {
+      "$value": "{color.surface.subtle}",
+      "$description": "The header bar. Always solid: it is too short for the gradient, and in dark mode its colour is the gradient's top, so the home page's hero continues it."
     }
   },
   "font": {

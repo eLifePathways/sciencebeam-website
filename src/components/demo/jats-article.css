@@ -95,7 +95,7 @@
   max-width: 100%;
   border: var(--border-width-subtle) solid var(--color-border-subtle);
   border-radius: var(--radius-card);
-  background: var(--color-surface-page);
+  background: var(--color-surface-figure);
 }
 
 .jats-graphic-name {
