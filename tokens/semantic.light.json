@@ -4,21 +4,25 @@
     "$type": "color",
     "surface": {
       "page": {
-        "$value": "{color.white}",
+        "$value": "{color.green.25}",
         "$description": "Page background"
       },
       "subtle": {
-        "$value": "{color.grey.50}",
-        "$description": "Hero panel, header bar, demo cards"
+        "$value": "{color.green.100}",
+        "$description": "Hero panel and header bar"
+      },
+      "card": {
+        "$value": "{color.green.100}",
+        "$description": "Demo cards"
       },
       "inverse": {
-        "$value": "{color.grey.900}",
-        "$description": "Footer panel. Light in dark mode."
+        "$value": "{color.green.900}",
+        "$description": "Footer panel, high-contrast against the page"
       }
     },
     "text": {
       "default": {
-        "$value": "{color.grey.900}",
+        "$value": "{color.green.950}",
         "$description": "All body and heading text"
       },
       "on-inverse": {
@@ -37,7 +41,7 @@
     "action": {
       "primary": {
         "bg": {
-          "$value": "{color.grey.900}"
+          "$value": "{color.green.900}"
         },
         "text": {
           "$value": "{color.white}"
@@ -45,10 +49,10 @@
       },
       "secondary": {
         "bg": {
-          "$value": "{color.grey.200}"
+          "$value": "{color.green.alpha-6}"
         },
         "text": {
-          "$value": "{color.grey.900}"
+          "$value": "{color.green.950}"
         }
       },
       "on-error": {
@@ -56,14 +60,14 @@
           "$value": "{color.red.100}"
         },
         "text": {
-          "$value": "{color.grey.900}"
+          "$value": "{color.green.950}"
         },
         "$description": "The button inside an error message"
       }
     },
     "border": {
       "active": {
-        "$value": "{color.grey.900}",
+        "$value": "{color.green.950}",
         "$description": "Current page underline in the nav"
       },
       "subtle": {
@@ -73,7 +77,7 @@
     },
     "focus": {
       "ring": {
-        "$value": "{color.grey.900}",
+        "$value": "{color.green.950}",
         "$description": "Keyboard focus outline"
       }
     },

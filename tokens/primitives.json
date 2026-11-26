@@ -6,9 +6,6 @@
       "$value": "#FFFFFF"
     },
     "grey": {
-      "50": {
-        "$value": "#F8F8FA"
-      },
       "200": {
         "$value": "#E7E7EE"
       },
@@ -17,9 +14,44 @@
       },
       "600": {
         "$value": "#5E5E6A"
+      }
+    },
+    "green": {
+      "25": {
+        "$value": "#FBFCFA",
+        "$description": "Light page background"
+      },
+      "100": {
+        "$value": "#ECF3EC",
+        "$description": "Light panels and cards"
+      },
+      "400": {
+        "$value": "#71D096",
+        "$description": "Accent: primary buttons in dark mode"
+      },
+      "700": {
+        "$value": "#2F5043",
+        "$description": "Dark secondary buttons"
+      },
+      "800": {
+        "$value": "#1D362A",
+        "$description": "Top of the dark panel gradient; dark header bar and demo cards"
       },
       "900": {
-        "$value": "#2E2E36"
+        "$value": "#0B2D1F",
+        "$description": "Light primary buttons and footer; bottom of the dark panel gradient"
+      },
+      "950": {
+        "$value": "#141D19",
+        "$description": "Light text; dark page background"
+      },
+      "990": {
+        "$value": "#080A09",
+        "$description": "Text on the accent green"
+      },
+      "alpha-6": {
+        "$value": "rgba(1, 92, 0, 0.06)",
+        "$description": "Light secondary button (tint over any surface)"
       }
     },
     "red": {
