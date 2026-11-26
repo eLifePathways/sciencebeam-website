@@ -16,5 +16,9 @@ export default defineConfig({
     { name: "640", use: { viewport: { width: 640, height: 812 } } },
     { name: "800", use: { viewport: { width: 800, height: 812 } } },
     { name: "wide", use: { viewport: { width: 1280, height: 800 } } },
+    {
+      name: "wide-dark",
+      use: { viewport: { width: 1280, height: 800 }, colorScheme: "dark" },
+    },
   ],
 });

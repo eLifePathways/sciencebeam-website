@@ -1,5 +1,6 @@
-import { expect, test } from "@playwright/test";
+import { test } from "@playwright/test";
 import { expectNoAxeViolations } from "./accessibility.ts";
+import { expectScreenshot } from "./screenshots.ts";
 
 const PAGES = [
   { path: "/", name: "home" },
@@ -11,7 +12,7 @@ const PAGES = [
 for (const spec of PAGES) {
   test(spec.name, async ({ page }) => {
     await page.goto(spec.path);
-    await expect(page).toHaveScreenshot(`${spec.name}.png`, { fullPage: true });
+    await expectScreenshot(page, spec.name);
   });
 
   test(`${spec.name} has no detectable accessibility violations`, async ({

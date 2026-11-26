@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { expectNoAxeViolations } from "./accessibility.ts";
+import { expectScreenshot } from "./screenshots.ts";
 import { fileURLToPath } from "node:url";
 import { zipDirectory } from "./archive.ts";
 import { useFakeParser } from "./fake-parser.ts";
@@ -46,7 +47,7 @@ const status = (page: Page) => page.locator("[data-demo-status]");
 async function expectState(page: Page, name: string) {
   // Lets the announcement's short delay pass
   await page.clock.runFor(200);
-  await expect(page).toHaveScreenshot(`demo-${name}.png`, { fullPage: true });
+  await expectScreenshot(page, `demo-${name}`);
   // axe needs timers
   await page.clock.resume();
   await expectNoAxeViolations(page);
