@@ -4,6 +4,7 @@ import { expectNoAxeViolations } from "./accessibility.ts";
 const PAGES = [
   { path: "/", name: "home" },
   { path: "/demo/", name: "demo" },
+  { path: "/about/", name: "about" },
   { path: "/legal/", name: "legal" },
 ];
 

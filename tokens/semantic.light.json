@@ -236,7 +236,7 @@
       }
     },
     "article": {
-      "$description": "Long-form copy (Legal information). Regular.",
+      "$description": "Long-form copy (About, Legal information). Regular.",
       "size": {
         "$value": "{font.size.18}",
         "$extensions": {
