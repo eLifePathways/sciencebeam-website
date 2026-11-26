@@ -1,0 +1,79 @@
+---
+import Moon from "../assets/icons/moon.svg";
+import Sun from "../assets/icons/sun.svg";
+---
+
+<!-- Without the script it could do nothing, so it starts hidden -->
+<button
+  class="theme-toggle"
+  type="button"
+  aria-pressed="false"
+  data-theme-toggle
+  hidden
+>
+  <span class="visually-hidden">Dark mode</span>
+  <Moon class="theme-light-only" aria-hidden="true" focusable="false" />
+  <Sun class="theme-dark-only" aria-hidden="true" focusable="false" />
+</button>
+
+<script>
+  const root = document.documentElement;
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-theme-toggle]",
+  );
+
+  const isDark = () =>
+    (root.dataset.theme ?? (systemDark.matches ? "dark" : "light")) === "dark";
+
+  function sync() {
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(isDark()));
+    }
+  }
+
+  for (const button of buttons) {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const theme = isDark() ? "light" : "dark";
+      root.dataset.theme = theme;
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {
+        // Not saved, so the choice lasts until the next page
+      }
+      sync();
+    });
+  }
+
+  systemDark.addEventListener("change", sync);
+  sync();
+</script>
+
+<style>
+  .theme-toggle {
+    --theme-toggle-size: 42px;
+    --theme-toggle-icon-size: 20px;
+
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--theme-toggle-size);
+    height: var(--theme-toggle-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    background: var(--color-action-secondary-bg);
+  }
+
+  .theme-toggle svg {
+    width: var(--theme-toggle-icon-size);
+    height: var(--theme-toggle-icon-size);
+  }
+</style>
