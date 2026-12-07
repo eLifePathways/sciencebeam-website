@@ -2,21 +2,21 @@ ScienceBeam is a free, open-source tool that turns research articles into JATS X
 
 ## How does ScienceBeam work?
 
-At its core is ScienceBeam Parser, a Python implementation of the approach used by GROBID (a widely used open-source tool for extracting structure from scholarly documents). It runs a pipeline of small, specialised models, for example, one that divides the page into front matter, body and references, and others that read the title, authors and abstract, split the reference list into individual references and label each one.
+At its core is [ScienceBeam Parser](https://github.com/eLifePathways/sciencebeam-parser), which runs a pipeline of small, specialised models that divides the article page into front matter, body, and references; reads the title, authors, and abstract; and splits and labels the reference list into individual references. Each of these models can be retrained or replaced, including with newer AI models, without rebuilding the rest.
 
-Because each stage is separate, you can retrain or swap in a different model (statistical, deep learning, or LLM-based) without rebuilding the rest. Whoever deploys it picks a “profile” that balances speed, cost and accuracy. ScienceBeam is MIT-licensed, and the code, trained models and public datasets are all openly available.
+You can find more technical details <a href="https://github.com/eLifePathways/sciencebeam-parser#readme" data-todo="Confirm the link for the technical details">here</a>.
 
 ## An ongoing project
 
-The technology team at eLife have been working on semantic extraction since 2017 in various forms, collaborating with others throughout to try and unlock the information in scholarly PDFs. When we formed eLife Pathways in February 2026, we took on the challenge as part of our grant from Wellcome to continue this work.
-
-Work on ScienceBeam is ongoing, and we plan to launch ScienceBeam as a service, where an API will allow you to send files for extraction and return structured JATS XML from the endpoint.
+ScienceBeam is a key part of eLife Pathways’ Wellcome grant to co-develop free, open-source tooling with the wider community. Work on ScienceBeam is ongoing, and we will launch ScienceBeam as a service, with an API that lets you send files for extraction and return structured JATS XML from the endpoint.
 
 ## Collaborator involvement
 
-We’re building and maintaining ScienceBeam in partnership with the [Public Knowledge Project (PKP)](https://pkp.sfu.ca), and with support from [Stencila](https://stencila.io). It is built upon [GROBID](https://github.com/kermitt2/grobid), an open-source project by [Patrice Lopez](https://elifesciences.org/labs/d181861d/innovator-story-unlocking-knowledge-from-pdfs), and has been trained with benchmark data from [openRxiv](https://openrxiv.org), [PLOS](https://plos.org), [SciELO](https://scielo.org), [Open Research Europe](https://open-research-europe.ec.europa.eu) and [PKP](https://pkp.sfu.ca).
+We’re building ScienceBeam with the [Public Knowledge Project (PKP)](https://pkp.sfu.ca), our lead partner.
 
-More detail about these collaborations can be found in the <a href="https://elifepathways.org" data-todo="Link to the blog post">eLife Pathways blog post</a>.
+ScienceBeam is also shaped by a wider open-source community, including [Grobid](https://github.com/kermitt2/grobid), whose approach it builds on, and [Stencila](https://stencila.io), who contribute to its development.
+
+Its models have been trained on benchmark data generously shared by PKP, [openRxiv](https://openrxiv.org), [PLOS](https://plos.org), [SciELO](https://scielo.org) and [Open Research Europe](https://open-research-europe.ec.europa.eu).
 
 ## Run it for yourself
 
@@ -26,8 +26,10 @@ ScienceBeam is a free and open-source project under the MIT licence, so if you�
 
 ## Work with us
 
-eLife Pathways builds open infrastructure that is free to use, adapt and extend. Free doesn’t always mean easy to adopt, though. If you’d like help getting ScienceBeam into your workflow, we can offer support with integration, hosting and customisation. If you hold openly licensed articles with matching PDFs and JATS XML, contributing them helps ScienceBeam work better for everyone.
+If you’d like help getting ScienceBeam into your workflow, we can offer support with integration, hosting and customisation.
 
 Whether you’re a journal, a preprint server, a platform provider or a funder, we’d like to hear from you.
+
+Have any questions?
 
 Email [technology@elifesciences.org](mailto:technology@elifesciences.org) or [visit the eLife Pathways site](https://elifepathways.org) to get in touch.
