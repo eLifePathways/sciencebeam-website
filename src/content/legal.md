@@ -32,6 +32,8 @@ Your file is processed automatically. No one at eLife reads it. In the demo, you
 
 Your rights are set out in eLife’s privacy notice. Because we delete your file and the result straight away, we will not hold any of it if you later ask to see or delete it. You can complain to the Information Commissioner’s Office (ICO).
 
+Only upload articles you have the right to share.
+
 ## Open-source licence
 
 The ScienceBeam software is open source, released under the MIT licence. These terms cover the service eLife Pathways runs, not your own copy of the software. If you run ScienceBeam yourself, the software licence applies instead.
