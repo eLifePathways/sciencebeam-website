@@ -127,8 +127,8 @@ jobs:
       - run: make build
         env:
           PUBLIC_PARSER_URL: https://demo-api.sciencebeam.org/api
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
