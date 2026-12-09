@@ -8,9 +8,12 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request cancels the older run. On main, the run in
+# progress finishes, so a Pages deployment is not cut off; only the newest
+# waiting run follows it.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -84,3 +87,48 @@ jobs:
           tags: ${{ steps.tags.outputs.tags }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # Publishes to https://sciencebeam.org/. The repository's Pages settings need
+  # "GitHub Actions" as the source and the custom domain sciencebeam.org: the
+  # site expects to be served from the root of that domain.
+  pages:
+    if: github.event_name == 'push'
+    needs: [check, visual-regression]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Without the custom domain, Pages serves the site under
+      # /sciencebeam-website/, where its root-relative links and assets break.
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Check that Pages serves sciencebeam.org at its root
+        env:
+          HOST: ${{ steps.pages.outputs.host }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          if [ "$HOST" != sciencebeam.org ] || [ -n "$BASE_PATH" ]; then
+            echo "::error::Pages would serve the site at $HOST$BASE_PATH; set the custom domain sciencebeam.org"
+            exit 1
+          fi
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: make build
+        env:
+          PUBLIC_PARSER_URL: https://demo-api.sciencebeam.org/api
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
