@@ -127,6 +127,13 @@
   text-decoration: none;
 }
 
+/* A link the parser had to guess; its title says so */
+.jats-xref.jats-guess {
+  color: var(--color-text-muted);
+  font-weight: var(--type-weight-regular);
+  font-style: italic;
+}
+
 .jats-xref::before {
   content: "[";
 }

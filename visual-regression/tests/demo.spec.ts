@@ -17,9 +17,10 @@ const NOT_PDF = {
   buffer: Buffer.from("Not really a PDF"),
 };
 
-const ARCHIVE = zipDirectory(
-  fileURLToPath(new URL("../fixtures/article/", import.meta.url)),
-);
+const fixture = (name: string) =>
+  zipDirectory(fileURLToPath(new URL(`../fixtures/${name}/`, import.meta.url)));
+
+const ARCHIVE = fixture("article");
 
 const START = new Date("2026-01-01T09:00:00Z").getTime();
 
@@ -32,11 +33,11 @@ async function openDemo(page: Page) {
   return parser;
 }
 
-async function showResult(page: Page) {
+async function showResult(page: Page, archive = ARCHIVE) {
   const parser = await openDemo(page);
   await fileInput(page).setInputFiles(PDF);
   await parser.finishUpload();
-  await parser.respond(200, ARCHIVE);
+  await parser.respond(200, archive);
   await expect(page.locator("[data-demo-result]")).toBeVisible();
   return parser;
 }
@@ -320,6 +321,27 @@ test.describe("demo behaviour", () => {
     await expect(
       page.getByRole("link", { name: "10.1234/example.1" }),
     ).toHaveAttribute("href", "https://doi.org/10.1234/example.1");
+  });
+
+  test("marks an affiliation link the parser guessed", async ({ page }) => {
+    await showResult(page);
+    const links = page.locator(".jats-authors .jats-xref");
+    await expect(links).toHaveCount(3);
+    await expect(links.nth(2)).toHaveClass(/\bjats-guess\b/);
+    await expect(links.nth(2)).toHaveAttribute(
+      "title",
+      /^guessed link: .*Example Institute/,
+    );
+    await expect(links.nth(1)).not.toHaveClass(/\bjats-guess\b/);
+  });
+
+  test("lists affiliations that no author points to", async ({ page }) => {
+    await showResult(page, fixture("article-without-authors"));
+    await expect(page.locator(".jats-authors")).toHaveCount(0);
+    await expect(page.locator(".jats-affiliations > li")).toHaveText(
+      ["1 Example University, United Kingdom"],
+      { useInnerText: true },
+    );
   });
 
   test("keeps buttons and the selected tab visible in forced colours", async ({

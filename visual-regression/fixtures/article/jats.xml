@@ -5,7 +5,7 @@
       <title-group><article-title>A small article standing in for the parser's output</article-title></title-group>
       <contrib-group>
         <contrib contrib-type="author"><name><surname>Doe</surname><given-names>Jane</given-names></name><xref ref-type="aff" rid="aff0">1</xref></contrib>
-        <contrib contrib-type="author"><name><surname>Roe</surname><given-names>Richard</given-names></name><xref ref-type="aff" rid="aff0">1</xref><xref ref-type="aff" rid="aff1">2</xref></contrib>
+        <contrib contrib-type="author"><name><surname>Roe</surname><given-names>Richard</given-names></name><xref ref-type="aff" rid="aff0">1</xref><xref ref-type="aff" rid="aff1" specific-use="uncertain">2</xref></contrib>
         <aff id="aff0"><label>1</label> <institution content-type="orgname">Example University</institution>, <city>Cambridge</city>, <country>United Kingdom</country></aff>
         <aff id="aff1"><label>2</label> <institution content-type="orgname">Example Institute</institution>, <country>Germany</country></aff>
       </contrib-group>
