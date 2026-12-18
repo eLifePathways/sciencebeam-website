@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xmlns:xlink="http://www.w3.org/1999/xlink" dtd-version="1.4" xml:lang="en">
+  <front>
+    <article-meta>
+      <title-group><article-title>An article whose affiliations no author points to</article-title></title-group>
+      <contrib-group>
+        <aff id="aff0"><label>1</label> <institution content-type="orgname">Example University</institution>, <country>United Kingdom</country></aff>
+      </contrib-group>
+    </article-meta>
+  </front>
+  <body/>
+</article>

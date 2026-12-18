@@ -281,13 +281,32 @@ function getAffiliationByRid(affiliations) {
 function appendAffiliationRef(parent, ref, affiliationByRid) {
   const affiliation = affiliationByRid[ref.rid];
   const anchor = appendElement(
-    parent, 'a', 'jats-xref', { ...ref, id: ref.rid }
+    parent, 'a', ref.isGuess ? 'jats-xref jats-guess' : 'jats-xref', { ...ref, id: ref.rid }
   );
   anchor.setAttribute('href', '#' + ref.rid);
-  anchor.setAttribute(
-    'title', affiliation ? affiliation.text : 'no affiliation with id ' + ref.rid
+  const title = affiliation ? affiliation.text : 'no affiliation with id ' + ref.rid;
+  anchor.setAttribute('title', ref.isGuess ? 'guessed link: ' + title : title);
+  const number = affiliation ? affiliation.number : ref.rid;
+  appendText(anchor, number);
+  if (ref.isGuess) {
+    appendGuessMark(anchor);
+    anchor.setAttribute('aria-label', number + ', guessed');
+  }
+}
+
+/* A guess is the parser's, not the document's, so it is marked apart from the
+ * number the document gave, and the mark is explained once, under the list it
+ * points into. */
+function appendGuessMark(parent) {
+  appendElement(parent, 'span', 'jats-guess-mark').textContent = '?';
+}
+
+function appendGuessKey(parent) {
+  const key = appendElement(parent, 'p', 'jats-guess-key');
+  appendGuessMark(key);
+  appendText(
+    key, ' after a number: the parser guessed that the author belongs to that affiliation.'
   );
-  appendText(anchor, affiliation ? affiliation.number : ref.rid);
 }
 
 function appendAuthor(parent, author, affiliationByRid) {
@@ -324,19 +343,18 @@ function appendAuthorSeparator(element) {
 }
 
 function appendAuthors(parent, viewModel) {
-  if (!viewModel.authors.length) {
-    return;
+  if (viewModel.authors.length) {
+    const affiliationByRid = getAffiliationByRid(viewModel.affiliations);
+    const list = appendElement(
+      parent, 'p', 'jats-authors', viewModel.authorGroup
+    );
+    viewModel.authors.forEach((author, index) => {
+      const element = appendAuthor(list, author, affiliationByRid);
+      if (index < viewModel.authors.length - 1) {
+        appendAuthorSeparator(element);
+      }
+    });
   }
-  const affiliationByRid = getAffiliationByRid(viewModel.affiliations);
-  const list = appendElement(
-    parent, 'p', 'jats-authors', viewModel.authorGroup
-  );
-  viewModel.authors.forEach((author, index) => {
-    const element = appendAuthor(list, author, affiliationByRid);
-    if (index < viewModel.authors.length - 1) {
-      appendAuthorSeparator(element);
-    }
-  });
   if (!viewModel.affiliations.length) {
     return;
   }
@@ -358,6 +376,12 @@ function appendAuthors(parent, viewModel) {
       }
     });
   });
+  const isAnyGuess = viewModel.authors.some(
+    (author) => author.affiliationRefs.some((ref) => ref.isGuess)
+  );
+  if (isAnyGuess) {
+    appendGuessKey(parent);
+  }
 }
 
 function appendReferenceAuthors(parent, authors) {
