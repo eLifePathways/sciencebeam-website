@@ -286,7 +286,27 @@ function appendAffiliationRef(parent, ref, affiliationByRid) {
   anchor.setAttribute('href', '#' + ref.rid);
   const title = affiliation ? affiliation.text : 'no affiliation with id ' + ref.rid;
   anchor.setAttribute('title', ref.isGuess ? 'guessed link: ' + title : title);
-  appendText(anchor, affiliation ? affiliation.number : ref.rid);
+  const number = affiliation ? affiliation.number : ref.rid;
+  appendText(anchor, number);
+  if (ref.isGuess) {
+    appendGuessMark(anchor);
+    anchor.setAttribute('aria-label', number + ', guessed');
+  }
+}
+
+/* A guess is the parser's, not the document's, so it is marked apart from the
+ * number the document gave, and the mark is explained once, under the list it
+ * points into. */
+function appendGuessMark(parent) {
+  appendElement(parent, 'span', 'jats-guess-mark').textContent = '?';
+}
+
+function appendGuessKey(parent) {
+  const key = appendElement(parent, 'p', 'jats-guess-key');
+  appendGuessMark(key);
+  appendText(
+    key, ' after a number: the parser guessed that the author belongs to that affiliation.'
+  );
 }
 
 function appendAuthor(parent, author, affiliationByRid) {
@@ -356,6 +376,12 @@ function appendAuthors(parent, viewModel) {
       }
     });
   });
+  const isAnyGuess = viewModel.authors.some(
+    (author) => author.affiliationRefs.some((ref) => ref.isGuess)
+  );
+  if (isAnyGuess) {
+    appendGuessKey(parent);
+  }
 }
 
 function appendReferenceAuthors(parent, authors) {

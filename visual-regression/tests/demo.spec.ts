@@ -326,18 +326,22 @@ test.describe("demo behaviour", () => {
   test("marks an affiliation link the parser guessed", async ({ page }) => {
     await showResult(page);
     const links = page.locator(".jats-authors .jats-xref");
-    await expect(links).toHaveCount(3);
-    await expect(links.nth(2)).toHaveClass(/\bjats-guess\b/);
+    await expect(links).toHaveText(["1", "1", "2?"]);
+    await expect(links.nth(2)).toHaveAccessibleName("2, guessed");
     await expect(links.nth(2)).toHaveAttribute(
       "title",
       /^guessed link: .*Example Institute/,
     );
-    await expect(links.nth(1)).not.toHaveClass(/\bjats-guess\b/);
+    await expect(links.nth(1)).not.toHaveAttribute("aria-label");
+    await expect(page.locator(".jats-guess-key")).toHaveText(
+      "? after a number: the parser guessed that the author belongs to that affiliation.",
+    );
   });
 
   test("lists affiliations that no author points to", async ({ page }) => {
     await showResult(page, fixture("article-without-authors"));
     await expect(page.locator(".jats-authors")).toHaveCount(0);
+    await expect(page.locator(".jats-guess-key")).toHaveCount(0);
     await expect(page.locator(".jats-affiliations > li")).toHaveText(
       ["1 Example University, United Kingdom"],
       { useInnerText: true },

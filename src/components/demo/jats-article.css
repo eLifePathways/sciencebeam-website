@@ -127,11 +127,21 @@
   text-decoration: none;
 }
 
-/* A link the parser had to guess; its title says so */
-.jats-xref.jats-guess {
+/* The parser's own mark on a link it had to guess, set apart from the
+   document's numbers */
+.jats-guess-mark {
   color: var(--color-text-muted);
   font-weight: var(--type-weight-regular);
-  font-style: italic;
+}
+
+.jats-affiliations:has(+ .jats-guess-key) {
+  margin-block-end: var(--space-stack-xs);
+}
+
+.jats-guess-key {
+  margin-block-end: var(--space-stack-md);
+  color: var(--color-text-muted);
+  font-size: var(--type-xs-size);
 }
 
 .jats-xref::before {
